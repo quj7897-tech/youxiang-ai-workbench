@@ -1,0 +1,43 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from .db import init_db
+from .routers import jobs, setjobs
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="桨板 AI 视觉工作平台", lifespan=lifespan)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exc_handler(request, exc):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": {"code": "HTTP_ERROR", "message": str(exc.detail)}},
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exc_handler(request, exc):
+    return JSONResponse(
+        status_code=422,
+        content={"error": {"code": "VALIDATION_ERROR", "message": "请求参数校验失败"}},
+    )
+
+
+app.include_router(jobs.router)
+app.include_router(setjobs.router)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}

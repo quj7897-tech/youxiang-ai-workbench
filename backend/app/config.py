@@ -1,0 +1,24 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BACKEND_DIR / ".env")
+
+# 数据目录由环境变量指定（默认 backend/data），不在导入时创建（对线上只读文件系统友好）
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BACKEND_DIR / "data")))
+UPLOAD_DIR = DATA_DIR / "uploads"
+OUTPUT_DIR = DATA_DIR / "outputs"
+
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATA_DIR / 'app.db'}")
+
+# 图像处理模型配置（商品精修：抠图/去噪/白底/4K）。留空走 mock 链路。
+IMAGE_API_KEY = os.getenv("IMAGE_API_KEY", "")
+IMAGE_API_BASE_URL = os.getenv("IMAGE_API_BASE_URL", "").rstrip("/")
+# 图像模型名：可直接填火山方舟的模型 ID，或填控制台创建的推理接入点 ID（ep- 开头）
+IMAGE_MODEL_NAME = os.getenv("IMAGE_MODEL_NAME", "doubao-seedream-5-0-pro-260628")
+
+# 上传限制
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20MB
+ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
