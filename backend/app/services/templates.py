@@ -13,37 +13,37 @@ AMAZON_SUP_MAIN_SET = {
         {
             "type": "white_bg",
             "name": "白底首图",
-            "prompt": "{product}，纯白背景，亚马逊主图，极简专业冷色调，产品居中，无文字无角标无水印，柔光棚拍，高清商业摄影，8K",
+            "prompt": "{product}，纯白背景，亚马逊主图，极简专业冷色调，产品居中，无文字无角标无水印，柔光棚拍，板面纹理与 EVA 防滑垫细节清晰锐利，超高清商业摄影，8K",
         },
         {
             "type": "scene",
             "name": "场景图·湖泊",
-            "prompt": "{product} 静静漂浮在碧蓝湖面上，{selling_points}，夏日户外运动场景，亚马逊风格，自然光，高清商业摄影",
+            "prompt": "{product} 静静漂浮在碧蓝湖面上，{selling_points}，夏日户外运动场景，亚马逊风格，自然光，纹理细节清晰，超高清商业摄影",
         },
         {
             "type": "scene",
             "name": "场景图·海滩",
-            "prompt": "{product} 放在沙滩上，{selling_points}，海边度假场景，亚马逊风格，暖色自然光，高清商业摄影",
+            "prompt": "{product} 放在沙滩上，{selling_points}，海边度假场景，亚马逊风格，暖色自然光，纹理细节清晰，超高清商业摄影",
         },
         {
             "type": "scene",
             "name": "场景图·河道",
-            "prompt": "{product} 在河道上划行，{selling_points}，户外探险场景，亚马逊风格，自然光，高清商业摄影",
+            "prompt": "{product} 在河道上划行，{selling_points}，户外探险场景，亚马逊风格，自然光，纹理细节清晰，超高清商业摄影",
         },
         {
             "type": "selling_point",
             "name": "卖点图·卖点1",
-            "prompt": "{product} 特写，突出{sp1}，亚马逊风格，干净简洁背景，高清商业摄影",
+            "prompt": "{product} 特写，突出{sp1}，亚马逊风格，干净简洁背景，材质纹理与做工细节清晰，超高清商业摄影",
         },
         {
             "type": "selling_point",
             "name": "卖点图·卖点2",
-            "prompt": "{product} 特写，突出{sp2}，亚马逊风格，干净简洁背景，高清商业摄影",
+            "prompt": "{product} 特写，突出{sp2}，亚马逊风格，干净简洁背景，材质纹理与做工细节清晰，超高清商业摄影",
         },
         {
             "type": "spec",
             "name": "规格图",
-            "prompt": "{product}，纯白背景，展示产品整体轮廓与尺寸比例，亚马逊规格图风格，无文字，高清商业摄影",
+            "prompt": "{product}，纯白背景，展示产品整体轮廓与尺寸比例，亚马逊规格图风格，无文字，细节清晰，超高清商业摄影",
         },
     ],
 }

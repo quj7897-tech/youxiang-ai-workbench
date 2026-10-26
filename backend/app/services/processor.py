@@ -14,7 +14,7 @@ from .. import config
 logger = logging.getLogger(__name__)
 
 # 商品精修的固定提示词
-REFINE_PROMPT = "移除背景，改为纯白背景，保持产品外观与形状不变，商业产品摄影，高清细节"
+REFINE_PROMPT = "移除背景，改为纯白背景，保持产品外观与形状不变，商业产品摄影，纹理细节清晰锐利，超高清 8K 细节"
 
 
 def generate_image(prompt: str, original_path: str, output_path: str) -> str:
@@ -44,16 +44,16 @@ def _generate_mock(original_path: str, output_path: str) -> str:
 
 
 def _downscale_for_api(original_path: str) -> bytes:
-    """把原图缩到长边 ≤1024 并转 JPEG，减小 payload，避免大图导致模型 API 超时/超限。"""
+    """把原图缩到长边 ≤1536 并转 JPEG，减小 payload 同时保留纹理细节。"""
     with Image.open(original_path) as img:
         img = img.convert("RGB")
         w, h = img.size
-        max_dim = 1024
+        max_dim = 1536
         if max(w, h) > max_dim:
             scale = max_dim / max(w, h)
             img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
         buf = _io.BytesIO()
-        img.save(buf, format="JPEG", quality=85)
+        img.save(buf, format="JPEG", quality=92)
         return buf.getvalue()
 
 
@@ -69,7 +69,7 @@ def _generate_real(prompt: str, original_path: str, output_path: str) -> str:
         "model": model,
         "prompt": prompt,
         "image": image_uri,
-        "size": "1024x1024",
+        "size": config.IMAGE_OUTPUT_SIZE,
         "response_format": "url",
     }
     req = urllib.request.Request(
