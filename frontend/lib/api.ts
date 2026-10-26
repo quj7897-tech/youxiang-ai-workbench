@@ -100,11 +100,18 @@ export const api = {
     return request<SetJob>("/api/setjobs", { method: "POST", body: fd });
   },
   getSetJob: (id: string) => request<SetJob>(`/api/setjobs/${id}`),
-  createRemix: (file: File, reference: File, prompt?: string) => {
+  createRemix: (
+    file: File,
+    reference: File,
+    opts?: { prompt?: string; brand?: string; title?: string; sellingPoints?: string },
+  ) => {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("reference", reference);
-    if (prompt) fd.append("prompt", prompt);
+    if (opts?.prompt) fd.append("prompt", opts.prompt);
+    if (opts?.brand) fd.append("brand", opts.brand);
+    if (opts?.title) fd.append("title", opts.title);
+    if (opts?.sellingPoints) fd.append("selling_points", opts.sellingPoints);
     return request<RemixJob>("/api/remix", { method: "POST", body: fd });
   },
   getRemix: (id: string) => request<RemixJob>(`/api/remix/${id}`),

@@ -25,7 +25,7 @@ def _wait_done(client, job_id, timeout=10.0):
 def test_create_and_complete_remix(client):
     r = client.post(
         "/api/remix",
-        data={},
+        data={"brand": "SUPGO", "title": "全能桨板", "selling_points": "便携,稳定"},
         files={
             "file": ("product.png", _png_bytes(color=(30, 90, 140)), "image/png"),
             "reference": ("ref.png", _png_bytes(color=(180, 120, 40)), "image/png"),
@@ -39,6 +39,8 @@ def test_create_and_complete_remix(client):
     assert data["result_url"] is not None
     assert data["reference_url"] is not None
     assert data["product_url"] is not None
+    assert data["product_info"]["brand"] == "SUPGO"
+    assert data["product_info"]["selling_points"] == ["便携", "稳定"]
 
     res = client.get(data["result_url"])
     assert res.status_code == 200

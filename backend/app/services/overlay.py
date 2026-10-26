@@ -1,4 +1,4 @@
-"""文字叠加：把卖点/规格文字用 PIL 渲染到图片上（规避模型画字乱码）。"""
+"""文字叠加：把文字用 PIL 渲染到图片上（规避模型画字乱码）。"""
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -17,8 +17,8 @@ def _find_font() -> str | None:
     return None
 
 
-def overlay_text(image_path: str, text: str, output_path: str) -> None:
-    """在图片底部叠加一行居中文字（白色半透明底条 + 深色文字）。"""
+def overlay_text(image_path: str, text: str, output_path: str, position: str = "bottom") -> None:
+    """在图片顶部或底部叠加一行居中文字（白色半透明底条 + 深色文字）。"""
     text = (text or "").strip()
     if not text:
         return
@@ -38,7 +38,8 @@ def overlay_text(image_path: str, text: str, output_path: str) -> None:
 
         overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(overlay)
-        d.rectangle([0, h - bar_h, w, h], fill=(255, 255, 255, 210))
+        top_y = 0 if position == "top" else h - bar_h
+        d.rectangle([0, top_y, w, top_y + bar_h], fill=(255, 255, 255, 215))
 
         bbox = d.textbbox((0, 0), text, font=font)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
@@ -52,10 +53,27 @@ def overlay_text(image_path: str, text: str, output_path: str) -> None:
             tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
 
         d.text(
-            ((w - tw) // 2, h - bar_h + (bar_h - th) // 2),
+            ((w - tw) // 2, top_y + (bar_h - th) // 2),
             text,
             font=font,
             fill=(25, 25, 25, 255),
         )
         out = Image.alpha_composite(img, overlay).convert("RGB")
         out.save(output_path, format="PNG")
+
+
+def overlay_two_texts(
+    image_path: str, top_text: str, bottom_text: str, output_path: str
+) -> None:
+    """顶部叠一行 + 底部叠一行（用于爆款复刻：品牌/标题 + 卖点）。"""
+    top_text = (top_text or "").strip()
+    bottom_text = (bottom_text or "").strip()
+    # 先叠底部，再叠顶部（都用临时文件，避免重复读原始）
+    if bottom_text:
+        overlay_text(image_path, bottom_text, output_path, position="bottom")
+    else:
+        import shutil
+
+        shutil.copy(image_path, output_path)
+    if top_text:
+        overlay_text(output_path, top_text, output_path, position="top")

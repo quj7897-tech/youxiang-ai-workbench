@@ -1,4 +1,4 @@
-verify.sh 自检  2026-10-27 01:06:01  目录：/Users/qujiayuan/Documents/电商工作台-A线
+verify.sh 自检  2026-10-27 01:36:36  目录：/Users/qujiayuan/Documents/电商工作台-A线
 
 ================ 1. mock 自动化测试 ================
 ...........                                                              [100%]
@@ -8,15 +8,15 @@ verify.sh 自检  2026-10-27 01:06:01  目录：/Users/qujiayuan/Documents/电�
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-11 passed, 1 warning in 0.22s
+11 passed, 1 warning in 0.25s
 
  RUN  v5.0.5 /Users/qujiayuan/Documents/电商工作台-A线/frontend
 
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  01:06:02
-   Duration  139ms (import 39%, transform 27%, worker 20%, tests 13%, environment 1%)
+   Start at  01:36:38
+   Duration  138ms (import 48%, transform 22%, worker 16%, tests 14%, environment 1%)
 
 结果：通过（11/11）；前端测试通过
 
@@ -28,7 +28,7 @@ verify.sh 自检  2026-10-27 01:06:01  目录：/Users/qujiayuan/Documents/电�
 结果：通过
 
 ================ 3. 数据重启恢复（调用 scripts/restart-check.sh） ================
-第一次启动：已创建并完成任务 id=24118e91-5197-4f5a-9fe1-94dcab7a629f
+第一次启动：已创建并完成任务 id=865b085f-1a6c-466b-b18e-ad348bacdc51
 服务已停止。
 第二次启动：读回同一任务，状态 COMPLETED，结果文件可下载。重启恢复通过。
 结果：通过
@@ -53,20 +53,20 @@ npm notice
 > next build
 
 ▲ Next.js 16.4.2 (Turbopack)
-✓ Running next.config.ts took 26ms
+✓ Running next.config.ts took 75ms
 - Experiments (use with caution):
   · proxyClientMaxBodySize: "25mb"
 
   Creating an optimized production build ...
-✓ Compiled successfully in 278ms
+✓ Compiled successfully in 297ms
   Running TypeScript ...
-  Finished TypeScript in 1276ms ...
+  Finished TypeScript in 1202ms ...
   Collecting page data using 7 workers ...
   Generating static pages using 7 workers (0/6) ...
   Generating static pages using 7 workers (1/6) 
   Generating static pages using 7 workers (2/6) 
   Generating static pages using 7 workers (4/6) 
-✓ Generating static pages using 7 workers (6/6) in 485ms
+✓ Generating static pages using 7 workers (6/6) in 420ms
   Finalizing page optimization ...
 
 Route (app)

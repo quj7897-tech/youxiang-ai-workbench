@@ -83,6 +83,7 @@ class RemixJob(Base):
     owner_id: Mapped[str] = mapped_column(String(64), default="default", index=True)
     status: Mapped[str] = mapped_column(String(20), default="PENDING")
     prompt: Mapped[str] = mapped_column(Text, default="")
+    product_info: Mapped[dict] = mapped_column(JSON, default=dict)
     reference_filename: Mapped[str] = mapped_column(String(255), default="")
     reference_path: Mapped[str] = mapped_column(Text, default="")
     product_filename: Mapped[str] = mapped_column(String(255), default="")

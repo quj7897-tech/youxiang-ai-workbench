@@ -8,10 +8,28 @@ from sqlalchemy.orm import Session
 from .. import config, models
 from ..db import SessionLocal, get_db
 from ..errors import err
-from ..services import processor
+from ..services import overlay, processor
 from ..services.files import save_upload, validate_image
 
 router = APIRouter(prefix="/api/remix", tags=["remix"])
+
+
+def _build_prompt(brand: str, title: str, selling_points: list[str]) -> str:
+    """把用户输入的产品信息拼进提示词：风格随产品 + 替换图中信息。"""
+    parts = []
+    if brand.strip():
+        parts.append(f"品牌「{brand.strip()}」")
+    if title.strip():
+        parts.append(f"标题「{title.strip()}」")
+    sp = "、".join(selling_points)
+    if sp:
+        parts.append(f"卖点「{sp}」")
+    info = "，".join(parts)
+
+    base = processor.REMIX_PROMPT
+    if info:
+        base = base.replace("超高清商业摄影", f"把图中的文字信息替换为：{info}，文字清晰可读。超高清商业摄影")
+    return base
 
 
 def _run_remix(job_id: str):
@@ -24,11 +42,16 @@ def _run_remix(job_id: str):
         db.commit()
         out = config.OUTPUT_DIR / "remix" / job_id / "result.png"
         try:
-            mode = processor.generate_remix(
-                job.prompt, job.reference_path, job.product_path, str(out)
-            )
+            processor.generate_remix(job.prompt, job.reference_path, job.product_path, str(out))
+            info = job.product_info or {}
+            brand = (info.get("brand") or "").strip()
+            title = (info.get("title") or "").strip()
+            sp = info.get("selling_points") or []
+            top = " · ".join([x for x in (brand, title) if x])
+            bottom = "、".join(sp) if sp else ""
+            overlay.overlay_two_texts(str(out), top, bottom, str(out))
             job.result_path = str(out)
-            job.processor_mode = mode
+            job.processor_mode = "real" if config.IMAGE_API_KEY else "mock"
             job.status = "COMPLETED"
             job.error = None
         except Exception as exc:  # 只记一句原因，不泄露堆栈
@@ -45,6 +68,9 @@ def create_remix(
     file: UploadFile = File(...),       # 产品图
     reference: UploadFile = File(...),  # 参考图（热卖主图版式）
     prompt: str = Form(""),
+    brand: str = Form(""),
+    title: str = Form(""),
+    selling_points: str = Form(""),
     db: Session = Depends(get_db),
 ):
     bad = validate_image(file)
@@ -57,11 +83,15 @@ def create_remix(
     job_id = str(uuid.uuid4())
     product_path = save_upload(file, config.UPLOAD_DIR / job_id, name="product")
     ref_path = save_upload(reference, config.UPLOAD_DIR / job_id, name="reference")
-    final_prompt = prompt.strip() or processor.REMIX_PROMPT
+    sp_list = [s.strip() for s in (selling_points or "").replace("，", ",").split(",") if s.strip()]
+
+    final_prompt = prompt.strip() or _build_prompt(brand, title, sp_list)
+    product_info = {"brand": brand.strip(), "title": title.strip(), "selling_points": sp_list}
 
     job = models.RemixJob(
         id=job_id,
         prompt=final_prompt,
+        product_info=product_info,
         product_filename=Path(file.filename or "upload").name,
         product_path=str(product_path),
         reference_filename=Path(reference.filename or "upload").name,
@@ -88,6 +118,7 @@ def get_remix(job_id: str, db: Session = Depends(get_db)):
         "error": job.error,
         "product_filename": job.product_filename,
         "reference_filename": job.reference_filename,
+        "product_info": job.product_info or {},
         "reference_url": f"/api/remix/{job.id}/reference",
         "product_url": f"/api/remix/{job.id}/product",
         "result_url": f"/api/remix/{job.id}/result" if job.status == "COMPLETED" else None,

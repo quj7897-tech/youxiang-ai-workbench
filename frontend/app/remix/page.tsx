@@ -12,6 +12,9 @@ export default function RemixPage() {
   const [productName, setProductName] = useState<string | null>(null);
   const [refName, setRefName] = useState<string | null>(null);
   const [prompt, setPrompt] = useState("");
+  const [brand, setBrand] = useState("");
+  const [title, setTitle] = useState("");
+  const [sellingPoints, setSellingPoints] = useState("");
   const productRef = useRef<HTMLInputElement>(null);
   const refInputRef = useRef<HTMLInputElement>(null);
 
@@ -36,7 +39,12 @@ export default function RemixPage() {
     setJob(null);
     setBusy(true);
     try {
-      const created = await api.createRemix(product, ref, prompt || undefined);
+      const created = await api.createRemix(product, ref, {
+        prompt: prompt || undefined,
+        brand: brand || undefined,
+        title: title || undefined,
+        sellingPoints: sellingPoints || undefined,
+      });
       setJob(created);
       await poll(created.id);
     } catch (e) {
@@ -48,21 +56,21 @@ export default function RemixPage() {
     } finally {
       setBusy(false);
     }
-  }, [prompt, poll]);
+  }, [prompt, brand, title, sellingPoints, poll]);
 
   return (
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-2xl font-bold">爆款主图复刻</h1>
         <p className="mt-1 text-gray-500">
-          上传一张热卖主图做版式参考 + 你的产品图，生成同款风格的新主图
+          上传热卖主图做版式参考 + 你的产品图，填入产品信息，生成同风格新主图（信息替换 + 风格随产品）
         </p>
       </header>
 
       <div className="rounded-2xl border border-gray-200 p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <span className="text-sm text-gray-700">参考图（热卖主图，复刻其版式风格）</span>
+            <span className="text-sm text-gray-700">参考图（热卖主图，复刻其版式）</span>
             <input
               ref={refInputRef}
               type="file"
@@ -95,8 +103,38 @@ export default function RemixPage() {
           </div>
         </div>
 
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="text-gray-700">品牌名</span>
+            <input
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              placeholder="例如：SUPGO"
+              className="rounded-xl border border-gray-300 px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="text-gray-700">标题</span>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="例如：全能站立式桨板"
+              className="rounded-xl border border-gray-300 px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="text-gray-700">卖点（逗号分隔，替换图中信息）</span>
+            <input
+              value={sellingPoints}
+              onChange={(e) => setSellingPoints(e.target.value)}
+              placeholder="例如：便携,稳定,亲子"
+              className="rounded-xl border border-gray-300 px-3 py-2"
+            />
+          </label>
+        </div>
+
         <label className="mt-4 flex flex-col gap-1 text-sm">
-          <span className="text-gray-700">补充描述（可选，留空用默认）</span>
+          <span className="text-gray-700">补充描述（可选）</span>
           <input
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}

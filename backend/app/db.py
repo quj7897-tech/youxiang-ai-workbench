@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from . import config
@@ -19,6 +19,15 @@ def init_db():
 
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
+    _migrate()
+
+
+def _migrate():
+    """轻量迁移：给已有表补新列（SQLite ALTER TABLE，不丢数据）。"""
+    with engine.begin() as conn:
+        cols = [r[1] for r in conn.execute(text("PRAGMA table_info(remix_jobs)")).fetchall()]
+        if "product_info" not in cols:
+            conn.execute(text("ALTER TABLE remix_jobs ADD COLUMN product_info JSON"))
 
 
 def get_db():
