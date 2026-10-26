@@ -1,17 +1,13 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { api, type SetJob } from "@/lib/api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api, type SetJob, type Template } from "@/lib/api";
 
 const FINAL_STATUS = ["COMPLETED", "FAILED"];
 
-const TEMPLATE = {
-  id: "amazon-sup-main-set",
-  name: "亚马逊桨板主图套图",
-  desc: "白底首图 + 场景图×3 + 卖点图×2 + 规格图×1（共 7 张）",
-};
-
 export default function SetsPage() {
+  const [templates, setTemplates] = useState<Template[]>([]);
+  const [templateId, setTemplateId] = useState("amazon-sup-main-set");
   const [job, setJob] = useState<SetJob | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,8 +16,21 @@ export default function SetsPage() {
   const [fileName, setFileName] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    api
+      .getTemplates()
+      .then((d) => {
+        setTemplates(d.templates);
+        if (d.templates.length && !d.templates.some((t) => t.id === templateId)) {
+          setTemplateId(d.templates[0].id);
+        }
+      })
+      .catch(() => {});
+  }, [templateId]);
+
+  const current = templates.find((t) => t.id === templateId);
+
   const poll = useCallback(async (id: string) => {
-    // 套图逐张生成较慢，轮询上限 10 分钟
     for (let i = 0; i < 600; i++) {
       const j = await api.getSetJob(id);
       setJob(j);
@@ -41,7 +50,7 @@ export default function SetsPage() {
     setJob(null);
     setBusy(true);
     try {
-      const created = await api.createSetJob(f, productName, sellingPoints, TEMPLATE.id);
+      const created = await api.createSetJob(f, productName, sellingPoints, templateId);
       setJob({ ...created, selling_points: [] } as SetJob);
       await poll(created.id);
     } catch (e) {
@@ -53,7 +62,7 @@ export default function SetsPage() {
     } finally {
       setBusy(false);
     }
-  }, [productName, sellingPoints, poll]);
+  }, [productName, sellingPoints, templateId, poll]);
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFileName(e.target.files?.[0]?.name ?? null);
@@ -70,8 +79,25 @@ export default function SetsPage() {
       </header>
 
       <div className="rounded-2xl border border-gray-200 p-6">
-        <div className="mb-2 font-semibold">{TEMPLATE.name}</div>
-        <div className="mb-4 text-sm text-gray-500">{TEMPLATE.desc}</div>
+        <div className="mb-2 text-sm text-gray-700">选择平台模板</div>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {templates.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTemplateId(t.id)}
+              className={`rounded-full border px-4 py-1.5 text-sm ${
+                t.id === templateId
+                  ? "border-blue-500 bg-blue-50 text-blue-700"
+                  : "border-gray-300 text-gray-600 hover:border-blue-300"
+              }`}
+            >
+              {t.name}
+            </button>
+          ))}
+        </div>
+        {current && (
+          <div className="mb-4 text-sm text-gray-500">{current.description}</div>
+        )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm">
@@ -84,7 +110,7 @@ export default function SetsPage() {
             />
           </label>
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-gray-700">卖点（逗号分隔）</span>
+            <span className="text-gray-700">卖点（逗号分隔，会叠加到卖点图上）</span>
             <input
               value={sellingPoints}
               onChange={(e) => setSellingPoints(e.target.value)}

@@ -9,6 +9,7 @@ from .. import config, models
 from ..db import SessionLocal, get_db
 from ..errors import err
 from ..services import processor
+from ..services import overlay
 from ..services.files import save_upload, validate_image
 from ..services.templates import build_prompt, get_template
 
@@ -28,6 +29,17 @@ def _img_out(img: models.SetImage) -> dict:
             else None
         ),
     }
+
+
+def _overlay_text_for(img: models.SetImage, sj: models.SetJob) -> str | None:
+    """决定要给这张图叠什么文字（卖点图叠卖点、规格图叠产品名）。"""
+    if img.img_type == "selling_point":
+        sp = sj.selling_points or []
+        idx = 0 if "卖点1" in img.name else 1
+        return sp[idx] if idx < len(sp) else None
+    if img.img_type == "spec":
+        return sj.product_name or None
+    return None
 
 
 def _run_setjob(set_job_id: str):
@@ -51,6 +63,9 @@ def _run_setjob(set_job_id: str):
             out = config.OUTPUT_DIR / "sets" / set_job_id / f"{img.order}.png"
             try:
                 processor.generate_image(img.prompt, sj.original_path, str(out))
+                text = _overlay_text_for(img, sj)
+                if text:
+                    overlay.overlay_text(str(out), text, str(out))
                 img.result_path = str(out)
                 img.status = "COMPLETED"
                 img.error = None

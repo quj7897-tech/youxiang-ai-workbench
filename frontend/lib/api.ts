@@ -52,6 +52,13 @@ export interface RemixJob {
   created_at: string | null;
 }
 
+export interface Template {
+  id: string;
+  name: string;
+  platform: string;
+  description: string;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -101,4 +108,5 @@ export const api = {
     return request<RemixJob>("/api/remix", { method: "POST", body: fd });
   },
   getRemix: (id: string) => request<RemixJob>(`/api/remix/${id}`),
+  getTemplates: () => request<{ templates: Template[] }>("/api/templates"),
 };

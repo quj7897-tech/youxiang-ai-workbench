@@ -39,6 +39,13 @@ app.include_router(setjobs.router)
 app.include_router(remix.router)
 
 
+@app.get("/api/templates")
+def list_templates():
+    from .services.templates import list_templates as _list
+
+    return {"templates": _list()}
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
