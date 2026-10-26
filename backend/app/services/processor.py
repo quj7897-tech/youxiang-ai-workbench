@@ -43,22 +43,27 @@ def _generate_mock(original_path: str, output_path: str) -> str:
     return "mock"
 
 
+def _downscale_for_api(original_path: str) -> bytes:
+    """把原图缩到长边 ≤1024 并转 JPEG，减小 payload，避免大图导致模型 API 超时/超限。"""
+    with Image.open(original_path) as img:
+        img = img.convert("RGB")
+        w, h = img.size
+        max_dim = 1024
+        if max(w, h) > max_dim:
+            scale = max_dim / max(w, h)
+            img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
+        buf = _io.BytesIO()
+        img.save(buf, format="JPEG", quality=85)
+        return buf.getvalue()
+
+
 def _generate_real(prompt: str, original_path: str, output_path: str) -> str:
     """真实管线：调用火山方舟图像模型图生图。"""
     base = config.IMAGE_API_BASE_URL or "https://ark.cn-beijing.volces.com/api/v3"
     key = config.IMAGE_API_KEY
     model = config.IMAGE_MODEL_NAME
 
-    with open(original_path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
-    ext = Path(original_path).suffix.lower()
-    mime = {
-        ".png": "image/png",
-        ".jpg": "image/jpeg",
-        ".jpeg": "image/jpeg",
-        ".webp": "image/webp",
-    }.get(ext, "image/png")
-    image_uri = f"data:{mime};base64,{b64}"
+    image_uri = f"data:image/jpeg;base64,{base64.b64encode(_downscale_for_api(original_path)).decode()}"
 
     payload = {
         "model": model,
@@ -73,10 +78,12 @@ def _generate_real(prompt: str, original_path: str, output_path: str) -> str:
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=180) as r:
             data = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"图像模型调用失败（{e.code}）：{e.read().decode()[:200]}") from e
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise RuntimeError("图像模型响应超时，请重试") from e
 
     url = (data.get("data") or [{}])[0].get("url") if isinstance(data, dict) else None
     if not url:
