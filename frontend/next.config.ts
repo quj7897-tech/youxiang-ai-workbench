@@ -4,6 +4,10 @@ const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8011";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    // 允许代理大图上传（后端上限 20MB，这里留 25MB 余量）
+    proxyClientMaxBodySize: "25mb",
+  },
   turbopack: {
     rules: {
       "*.css": {
