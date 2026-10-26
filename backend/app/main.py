@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .db import init_db
-from .routers import jobs, setjobs
+from .routers import jobs, remix, setjobs
 
 
 @asynccontextmanager
@@ -36,6 +36,7 @@ async def validation_exc_handler(request, exc):
 
 app.include_router(jobs.router)
 app.include_router(setjobs.router)
+app.include_router(remix.router)
 
 
 @app.get("/health")

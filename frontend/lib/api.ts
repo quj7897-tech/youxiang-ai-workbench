@@ -39,6 +39,19 @@ export interface SetJob {
   created_at: string | null;
 }
 
+export interface RemixJob {
+  id: string;
+  status: string;
+  processor_mode: string;
+  error: string | null;
+  product_filename: string;
+  reference_filename: string;
+  reference_url: string | null;
+  product_url: string | null;
+  result_url: string | null;
+  created_at: string | null;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -80,4 +93,12 @@ export const api = {
     return request<SetJob>("/api/setjobs", { method: "POST", body: fd });
   },
   getSetJob: (id: string) => request<SetJob>(`/api/setjobs/${id}`),
+  createRemix: (file: File, reference: File, prompt?: string) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("reference", reference);
+    if (prompt) fd.append("prompt", prompt);
+    return request<RemixJob>("/api/remix", { method: "POST", body: fd });
+  },
+  getRemix: (id: string) => request<RemixJob>(`/api/remix/${id}`),
 };

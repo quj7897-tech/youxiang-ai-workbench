@@ -30,6 +30,16 @@ export default function Home() {
             上传产品图，一次生成白底首图 + 场景图 + 卖点图 + 规格图
           </p>
         </Link>
+
+        <Link
+          href="/remix"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">爆款主图复刻</div>
+          <p className="mt-2 text-sm text-gray-500">
+            参考热卖主图版式 + 你的产品图，生成同风格新主图
+          </p>
+        </Link>
       </div>
     </div>
   );

@@ -16,17 +16,32 @@ logger = logging.getLogger(__name__)
 # 商品精修的固定提示词
 REFINE_PROMPT = "移除背景，改为纯白背景，保持产品外观与形状不变，商业产品摄影，纹理细节清晰锐利，超高清 8K 细节"
 
+# 爆款主图复刻的固定提示词
+REMIX_PROMPT = "复刻参考图的主图版式与视觉风格，把画面中的产品替换为用户上传的产品，保持产品真实外观与纹理细节，超高清商业摄影"
+
 
 def generate_image(prompt: str, original_path: str, output_path: str) -> str:
-    """通用：按给定 prompt 做图生图（以 original_path 为参考图），返回 processor_mode。"""
-    if config.IMAGE_API_KEY:
-        return _generate_real(prompt, original_path, output_path)
-    return _generate_mock(original_path, output_path)
+    """单图：以 original_path 为参考图做图生图，返回 processor_mode。"""
+    return _generate([original_path], prompt, output_path)
 
 
 def process_image(job_id: str, original_path: str, output_path: str) -> str:
-    """商品精修：固定提示词的图生图。"""
+    """商品精修：固定提示词的单图图生图。"""
     return generate_image(REFINE_PROMPT, original_path, output_path)
+
+
+def generate_remix(
+    prompt: str, reference_path: str, product_path: str, output_path: str
+) -> str:
+    """爆款主图复刻：参考图（版式风格）+ 产品图 → 同风格新主图。"""
+    return _generate([reference_path, product_path], prompt, output_path)
+
+
+def _generate(image_paths: list[str], prompt: str, output_path: str) -> str:
+    if config.IMAGE_API_KEY:
+        return _generate_real_multi(prompt, image_paths, output_path)
+    # mock 用最后一张（产品图），仅验证链路
+    return _generate_mock(image_paths[-1], output_path)
 
 
 def _generate_mock(original_path: str, output_path: str) -> str:
@@ -57,18 +72,20 @@ def _downscale_for_api(original_path: str) -> bytes:
         return buf.getvalue()
 
 
-def _generate_real(prompt: str, original_path: str, output_path: str) -> str:
-    """真实管线：调用火山方舟图像模型图生图。"""
+def _generate_real_multi(prompt: str, image_paths: list[str], output_path: str) -> str:
+    """真实管线：调用火山方舟图像模型图生图（支持单图或多图参考）。"""
     base = config.IMAGE_API_BASE_URL or "https://ark.cn-beijing.volces.com/api/v3"
     key = config.IMAGE_API_KEY
     model = config.IMAGE_MODEL_NAME
 
-    image_uri = f"data:image/jpeg;base64,{base64.b64encode(_downscale_for_api(original_path)).decode()}"
-
+    uris = [
+        f"data:image/jpeg;base64,{base64.b64encode(_downscale_for_api(p)).decode()}"
+        for p in image_paths
+    ]
     payload = {
         "model": model,
         "prompt": prompt,
-        "image": image_uri,
+        "image": uris if len(uris) > 1 else uris[0],
         "size": config.IMAGE_OUTPUT_SIZE,
         "response_format": "url",
     }

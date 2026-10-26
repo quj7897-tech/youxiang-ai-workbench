@@ -26,11 +26,11 @@ def validate_image(file: UploadFile):
     return None
 
 
-def save_upload(file: UploadFile, dest_dir: Path) -> Path:
-    """把上传文件存到 dest_dir（自动建目录），返回保存路径。文件名统一为 original.ext。"""
+def save_upload(file: UploadFile, dest_dir: Path, name: str = "original") -> Path:
+    """把上传文件存到 dest_dir（自动建目录），返回保存路径。文件名统一为 {name}.ext。"""
     filename = Path(file.filename or "upload").name
     ext = Path(filename).suffix.lower()
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / f"original{ext}"
+    dest = dest_dir / f"{name}{ext}"
     dest.write_bytes(file.file.read())
     return dest

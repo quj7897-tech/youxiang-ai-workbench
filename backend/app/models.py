@@ -70,3 +70,25 @@ class SetImage(Base):
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)
+
+
+class RemixJob(Base):
+    """一次爆款主图复刻任务：参考图 + 产品图 → 同风格新主图。"""
+
+    __tablename__ = "remix_jobs"
+
+    id: Mapped[str] = mapped_column(
+        String(36), primary_key=True, default=lambda: str(uuid.uuid4())
+    )
+    owner_id: Mapped[str] = mapped_column(String(64), default="default", index=True)
+    status: Mapped[str] = mapped_column(String(20), default="PENDING")
+    prompt: Mapped[str] = mapped_column(Text, default="")
+    reference_filename: Mapped[str] = mapped_column(String(255), default="")
+    reference_path: Mapped[str] = mapped_column(Text, default="")
+    product_filename: Mapped[str] = mapped_column(String(255), default="")
+    product_path: Mapped[str] = mapped_column(Text, default="")
+    result_path: Mapped[str] = mapped_column(Text, default="")
+    processor_mode: Mapped[str] = mapped_column(String(20), default="mock")
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)

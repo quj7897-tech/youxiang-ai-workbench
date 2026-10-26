@@ -27,6 +27,9 @@ export default function RootLayout({
               <Link href="/sets" className="hover:text-blue-600">
                 主图套图
               </Link>
+              <Link href="/remix" className="hover:text-blue-600">
+                爆款复刻
+              </Link>
             </div>
           </div>
         </nav>
