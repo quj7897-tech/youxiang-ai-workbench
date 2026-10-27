@@ -22,6 +22,11 @@ IMAGE_MODEL_NAME = os.getenv("IMAGE_MODEL_NAME", "doubao-seedream-5-0-flash-2609
 # 注意：火山方舟同步接口有 ~60s 服务端超时，真实照片生成若 >60s 会被断开；曾试 1024 亦无法规避（是服务端限制，非尺寸问题）
 IMAGE_OUTPUT_SIZE = os.getenv("IMAGE_OUTPUT_SIZE", "2048x2048")
 
+# 视频生成模型配置（爆款视频：图生视频）。视频模型需在火山方舟控制台开通后才可真实生成。
+VIDEO_MODEL_NAME = os.getenv("VIDEO_MODEL_NAME", "doubao-seedance-2-0-mini-260615")
+VIDEO_DURATION = os.getenv("VIDEO_DURATION", "8")  # 秒
+VIDEO_RATIO = os.getenv("VIDEO_RATIO", "9:16")  # 竖屏
+
 # 上传限制
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20MB
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
