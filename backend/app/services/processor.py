@@ -92,23 +92,35 @@ def _generate_real_multi(prompt: str, image_paths: list[str], output_path: str) 
     req = urllib.request.Request(
         f"{base}/images/generations",
         data=json.dumps(payload).encode(),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            # 火山方舟会拦截 Python 默认 UA（Python-urllib/3.x）直接断开连接，必须带浏览器 UA
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+        },
     )
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=300) as r:
             data = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"图像模型调用失败（{e.code}）：{e.read().decode()[:200]}") from e
     except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise RuntimeError("图像模型响应超时，请重试") from e
+        reason = getattr(e, "reason", None) or str(e)
+        raise RuntimeError(f"图像模型网络错误（{reason}），请重试") from e
 
     url = (data.get("data") or [{}])[0].get("url") if isinstance(data, dict) else None
     if not url:
         raise RuntimeError("图像模型未返回结果")
 
-    req2 = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+    req2 = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {key}",
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+        },
+    )
     try:
-        with urllib.request.urlopen(req2, timeout=60) as r:
+        with urllib.request.urlopen(req2, timeout=120) as r:
             raw = r.read()
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"结果下载失败（{e.code}）") from e

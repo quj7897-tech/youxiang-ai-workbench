@@ -18,7 +18,8 @@ IMAGE_API_KEY = os.getenv("IMAGE_API_KEY", "")
 IMAGE_API_BASE_URL = os.getenv("IMAGE_API_BASE_URL", "").rstrip("/")
 # 图像模型名：可直接填火山方舟的模型 ID，或填控制台创建的推理接入点 ID（ep- 开头）
 IMAGE_MODEL_NAME = os.getenv("IMAGE_MODEL_NAME", "doubao-seedream-5-0-pro-260628")
-# 出图尺寸（Seedream 5.0 Pro 支持到 2048x2048，4096 不支持）
+# 出图尺寸：2048 更清晰（Seedream 5.0 Pro 上限 2048，4096 不支持）。
+# 注意：火山方舟同步接口有 ~60s 服务端超时，真实照片生成若 >60s 会被断开；曾试 1024 亦无法规避（是服务端限制，非尺寸问题）
 IMAGE_OUTPUT_SIZE = os.getenv("IMAGE_OUTPUT_SIZE", "2048x2048")
 
 # 上传限制
