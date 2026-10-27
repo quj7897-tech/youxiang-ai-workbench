@@ -68,12 +68,7 @@ def overlay_two_texts(
     """顶部叠一行 + 底部叠一行（用于爆款复刻：品牌/标题 + 卖点）。"""
     top_text = (top_text or "").strip()
     bottom_text = (bottom_text or "").strip()
-    # 先叠底部，再叠顶部（都用临时文件，避免重复读原始）
     if bottom_text:
         overlay_text(image_path, bottom_text, output_path, position="bottom")
-    else:
-        import shutil
-
-        shutil.copy(image_path, output_path)
     if top_text:
         overlay_text(output_path, top_text, output_path, position="top")

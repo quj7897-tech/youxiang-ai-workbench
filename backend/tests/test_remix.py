@@ -60,3 +60,20 @@ def test_remix_reject_bad_reference(client):
     )
     assert r.status_code == 400
     assert r.json()["error"]["code"] == "INVALID_FILE_TYPE"
+
+
+def test_remix_without_optional_info(client):
+    """不填品牌/标题/卖点也能正常完成（回归：修复空文字时文件同路径复制报错）。"""
+    r = client.post(
+        "/api/remix",
+        data={},
+        files={
+            "file": ("product.png", _png_bytes(color=(30, 90, 140)), "image/png"),
+            "reference": ("ref.png", _png_bytes(color=(180, 120, 40)), "image/png"),
+        },
+    )
+    assert r.status_code == 202
+    job_id = r.json()["id"]
+    data = _wait_done(client, job_id)
+    assert data["status"] == "COMPLETED"
+    assert data["result_url"] is not None
