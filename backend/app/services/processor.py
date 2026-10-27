@@ -1,5 +1,6 @@
 """图像生成管线：真实模型走火山方舟 Seedream 图生图，无 Key 走 mock（仅验证链路）。"""
 import base64
+import colorsys
 import io as _io
 import json
 import logging
@@ -70,6 +71,63 @@ def _downscale_for_api(original_path: str) -> bytes:
         buf = _io.BytesIO()
         img.save(buf, format="JPEG", quality=92)
         return buf.getvalue()
+
+
+def _rgb_to_color_name(r: int, g: int, b: int) -> str:
+    """把 RGB 映射为中文颜色名（HSV 分类，带深浅）。"""
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    if s < 0.15:
+        if v < 0.2:
+            return "黑色"
+        if v > 0.85:
+            return "白色"
+        return "灰色"
+    deg = h * 360
+    if deg < 15 or deg >= 345:
+        name = "红"
+    elif deg < 35:
+        name = "橙"
+    elif deg < 70:
+        name = "黄"
+    elif deg < 160:
+        name = "绿"
+    elif deg < 200:
+        name = "青"
+    elif deg < 250:
+        name = "蓝"
+    elif deg < 300:
+        name = "紫"
+    else:
+        name = "粉"
+    if v < 0.4:
+        return f"深{name}色"
+    if v > 0.75:
+        return f"浅{name}色"
+    return f"{name}色"
+
+
+def extract_color_desc(image_path: str, n: int = 4) -> str:
+    """提取产品图主色调，返回「深蓝、白、灰」这类中文描述；失败返回空串。"""
+    try:
+        with Image.open(image_path) as img:
+            img = img.convert("RGB")
+            img.thumbnail((100, 100), Image.LANCZOS)
+            q = img.quantize(colors=n)
+            palette = q.getpalette() or []
+            pairs = sorted(q.getcolors() or [], reverse=True)  # 按出现次数降序
+            names: list[str] = []
+            for _count, idx in pairs:
+                if (idx + 1) * 3 > len(palette):
+                    continue
+                rgb = tuple(palette[idx * 3: idx * 3 + 3])
+                name = _rgb_to_color_name(*rgb)
+                if name not in names:
+                    names.append(name)
+                if len(names) >= 3:
+                    break
+            return "、".join(names)
+    except Exception:
+        return ""
 
 
 def _generate_real_multi(prompt: str, image_paths: list[str], output_path: str) -> str:

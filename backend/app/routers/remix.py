@@ -14,8 +14,8 @@ from ..services.files import save_upload, validate_image
 router = APIRouter(prefix="/api/remix", tags=["remix"])
 
 
-def _build_prompt(brand: str, title: str, selling_points: list[str]) -> str:
-    """把用户输入的产品信息拼进提示词：风格随产品 + 替换图中信息。"""
+def _build_prompt(brand: str, title: str, selling_points: list[str], color_desc: str = "") -> str:
+    """把用户输入的产品信息 + 产品配色拼进提示词：风格随产品 + 替换图中信息。"""
     parts = []
     if brand.strip():
         parts.append(f"品牌「{brand.strip()}」")
@@ -27,6 +27,12 @@ def _build_prompt(brand: str, title: str, selling_points: list[str]) -> str:
     info = "，".join(parts)
 
     base = processor.REMIX_PROMPT
+    # 按产品主色调，让图中文字/角标/装饰元素配色与产品协调
+    if color_desc:
+        base = base.replace(
+            "并根据用户产品的配色与材质调整画面整体风格与色调",
+            f"并根据用户产品的配色与材质（主色调：{color_desc}）调整画面整体风格与色调，图中文字、角标、边框、装饰元素的颜色要与产品配色协调统一",
+        )
     if info:
         base = base.replace("超高清商业摄影", f"把图中的文字信息替换为：{info}，文字清晰可读。超高清商业摄影")
     return base
@@ -85,7 +91,8 @@ def create_remix(
     ref_path = save_upload(reference, config.UPLOAD_DIR / job_id, name="reference")
     sp_list = [s.strip() for s in (selling_points or "").replace("，", ",").split(",") if s.strip()]
 
-    final_prompt = prompt.strip() or _build_prompt(brand, title, sp_list)
+    color_desc = processor.extract_color_desc(str(product_path))
+    final_prompt = prompt.strip() or _build_prompt(brand, title, sp_list, color_desc)
     product_info = {"brand": brand.strip(), "title": title.strip(), "selling_points": sp_list}
 
     job = models.RemixJob(
