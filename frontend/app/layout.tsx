@@ -30,6 +30,18 @@ export default function RootLayout({
               <Link href="/remix" className="hover:text-blue-600">
                 爆款复刻
               </Link>
+              <Link href="/clarify" className="hover:text-blue-600">
+                图片变清晰
+              </Link>
+              <Link href="/aplus" className="hover:text-blue-600">
+                A+ 详情页
+              </Link>
+              <Link href="/video" className="hover:text-blue-600">
+                爆款视频
+              </Link>
+              <Link href="/oioi" className="hover:text-blue-600">
+                Oioi 画布
+              </Link>
             </div>
           </div>
         </nav>

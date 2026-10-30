@@ -72,7 +72,12 @@ def _generate_mock(original_path: str, output_path: str) -> str:
 
 
 def _downscale_for_api(original_path: str) -> bytes:
-    """把原图缩到长边 ≤1536 并转 JPEG，减小 payload 同时保留纹理细节。"""
+    """把原图缩到长边 ≤1536 并转 JPEG，控制 payload 大小。
+
+    火山方舟图像接口对超大请求体会直接断开连接（实测 base64 超 ~2MB 会
+    报 Remote end closed connection）。这里先用 1536px + 逐步降质量，仍超限
+    再缩到 1024px，保证 base64 后体积始终在安全范围。
+    """
     with Image.open(original_path) as img:
         img = img.convert("RGB")
         w, h = img.size
@@ -80,8 +85,18 @@ def _downscale_for_api(original_path: str) -> bytes:
         if max(w, h) > max_dim:
             scale = max_dim / max(w, h)
             img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
+        for quality in (90, 80, 70):
+            buf = _io.BytesIO()
+            img.save(buf, format="JPEG", quality=quality)
+            if len(buf.getvalue()) <= 900_000:  # 二进制 ≤0.9MB → base64 ≈1.2MB
+                return buf.getvalue()
+        # 仍超限：缩到 1024px 再存一次
+        w, h = img.size
+        if max(w, h) > 1024:
+            scale = 1024 / max(w, h)
+            img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
         buf = _io.BytesIO()
-        img.save(buf, format="JPEG", quality=92)
+        img.save(buf, format="JPEG", quality=80)
         return buf.getvalue()
 
 

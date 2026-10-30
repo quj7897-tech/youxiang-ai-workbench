@@ -59,23 +59,88 @@ export interface Template {
   description: string;
 }
 
+export interface AplusImage {
+  order: number;
+  module_type: string;
+  name: string;
+  status: string;
+  error: string | null;
+  result_url: string | null;
+}
+
+export interface AplusJob {
+  id: string;
+  status: string;
+  platform: string;
+  ratio: string;
+  brand: string;
+  title: string;
+  selling_points: string[];
+  original_filename: string;
+  original_url: string | null;
+  images: AplusImage[];
+  created_at: string | null;
+}
+
+export interface VideoJob {
+  id: string;
+  status: string;
+  platform: string;
+  scene: string;
+  processor_mode: string;
+  error: string | null;
+  original_filename: string;
+  original_url: string | null;
+  result_url: string | null;
+  created_at: string | null;
+}
+
+export interface VideoCreated {
+  id: string;
+  status: string;
+  platform: string;
+  scene: string;
+  processor_mode: string;
+  scenes: string[];
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  let res: Response;
-  try {
-    res = await fetch(path, init);
-  } catch {
-    throw {
-      code: "NETWORK_ERROR",
-      message: "网络连接失败",
-      userMessage: "网络连接失败，请确认后端服务已启动",
-      retryable: true,
-    } satisfies AppError;
+  // 只对查询类请求（GET）重试，避免 POST 重复提交任务
+  const method = (init?.method ?? "GET").toUpperCase();
+  const maxAttempts = method === "GET" ? 3 : 1;
+  let lastError: AppError | null = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      let res: Response;
+      try {
+        res = await fetch(path, init);
+      } catch {
+        throw {
+          code: "NETWORK_ERROR",
+          message: "网络连接失败",
+          userMessage: "网络连接失败，请确认后端服务已启动",
+          retryable: true,
+        } satisfies AppError;
+      }
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw normalizeError(data, res.status);
+      }
+      return data as T;
+    } catch (e) {
+      const err = e as AppError;
+      lastError = err;
+      const shouldRetry =
+        attempt < maxAttempts - 1 &&
+        (err.retryable === true || (typeof err.status === "number" && err.status >= 500));
+      if (!shouldRetry) {
+        throw e;
+      }
+      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+    }
   }
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw normalizeError(data, res.status);
-  }
-  return data as T;
+  throw lastError;
 }
 
 export const api = {
@@ -116,4 +181,41 @@ export const api = {
   },
   getRemix: (id: string) => request<RemixJob>(`/api/remix/${id}`),
   getTemplates: () => request<{ templates: Template[] }>("/api/templates"),
+  createClarify: (file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return request<JobCreated>("/api/clarify", { method: "POST", body: fd });
+  },
+  getClarify: (id: string) => request<Job>(`/api/clarify/${id}`),
+  createAplus: (
+    file: File,
+    opts: {
+      platform: string;
+      ratio: string;
+      count: number;
+      brand?: string;
+      title?: string;
+      sellingPoints?: string;
+    },
+  ) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("platform", opts.platform);
+    fd.append("ratio", opts.ratio);
+    fd.append("count", String(opts.count));
+    if (opts.brand) fd.append("brand", opts.brand);
+    if (opts.title) fd.append("title", opts.title);
+    if (opts.sellingPoints) fd.append("selling_points", opts.sellingPoints);
+    return request<AplusJob>("/api/aplus", { method: "POST", body: fd });
+  },
+  getAplus: (id: string) => request<AplusJob>(`/api/aplus/${id}`),
+  createVideo: (file: File, platform: string, scene: string) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("platform", platform);
+    if (scene) fd.append("scene", scene);
+    return request<VideoCreated>("/api/videos", { method: "POST", body: fd });
+  },
+  getVideo: (id: string) => request<VideoJob>(`/api/videos/${id}`),
+  getVideoScenes: () => request<{ scenes: string[] }>("/api/videos/scenes"),
 };

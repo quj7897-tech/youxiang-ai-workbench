@@ -6,7 +6,7 @@ export default function Home() {
       <header>
         <h1 className="text-2xl font-bold">选择功能开始</h1>
         <p className="mt-1 text-gray-500">
-          上传产品图，AI 生成可商用的电商视觉素材（当前阶段：商品精修 + 主图套图）
+          上传产品图，AI 生成可商用的电商视觉素材（精修 / 套图 / 复刻 / 变清晰 / A+ 详情页 / 爆款视频 / Oioi 画布）
         </p>
       </header>
 
@@ -38,6 +38,46 @@ export default function Home() {
           <div className="text-lg font-semibold">爆款主图复刻</div>
           <p className="mt-2 text-sm text-gray-500">
             参考热卖主图版式 + 你的产品图，生成同风格新主图
+          </p>
+        </Link>
+
+        <Link
+          href="/clarify"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">图片变清晰</div>
+          <p className="mt-2 text-sm text-gray-500">
+            模糊/低清图一键高清修复 + 2x 放大 + 去噪
+          </p>
+        </Link>
+
+        <Link
+          href="/aplus"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">A+ 详情页</div>
+          <p className="mt-2 text-sm text-gray-500">
+            按平台风格生成详情页图文模块，自选比例与张数
+          </p>
+        </Link>
+
+        <Link
+          href="/video"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">爆款视频</div>
+          <p className="mt-2 text-sm text-gray-500">
+            产品图 → 平台风格 + 场景的爆款短视频（图生视频）
+          </p>
+        </Link>
+
+        <Link
+          href="/oioi"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">Oioi 画布编辑</div>
+          <p className="mt-2 text-sm text-gray-500">
+            自由画布编辑器：拖拽图片、画笔标注、Agent 分镜（嵌入已跑通的 Oioi 工作空间）
           </p>
         </Link>
       </div>
