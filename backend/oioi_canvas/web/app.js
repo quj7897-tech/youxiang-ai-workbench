@@ -170,7 +170,35 @@ async function action(name,el){
   case 'generate-node':if(n){n.prompt=$('#node-prompt-input')?.value||n.prompt||'';mutate(()=>{}, {history:false,redraw:false});panels.generationDialog(n.type,n,n.prompt);}break;
   case 'layers':await panels.generate('layers','将参考图片分离为可独立使用的语义图层，保留主体与透明背景。',n?.assetId?[n.assetId]:[]);break;
   case 'reverse':await panels.generate('reverse','详细描述参考图的主体、构图、光线、风格和可用于重建画面的中文提示词。',n?.assetId?[n.assetId]:[]);break;
-  case 'send':{const text=$('#chat-input').value.trim();if(!text)return;const structured=Boolean(state.skill);const instruction=[state.skill?.prompt,state.style?`视觉风格：${state.style}`:'',text,structured?'输出严格JSON分镜计划，字段为title和shots。每镜包含title,prompt,kind(image/video/text),duration(4–15整数秒),caption；1–12镜。不得包含执行代码或直接提交收费任务。':''].filter(Boolean).join('\n');await panels.generate('chat',instruction,state.attached,{userContent:text,attachments:[...state.attached],options:{structured}});break;}
+  case 'send':{
+    const text=$('#chat-input').value.trim();
+    if(!text)return;
+    // 判断生成类型：搜索框带来的 mode 优先，其次按关键词判断图片/视频，否则普通对话
+    const mode=_pendingMode;
+    if(_pendingMode)_pendingMode='';
+    let kind='chat';
+    if(mode==='image'||mode==='video')kind=mode;
+    else if(/视频|口播|短片|video/i.test(text))kind='video';
+    else if(/图|图片|海报|主图|场景|精修|详情|模特|设计|生成/i.test(text))kind='image';
+    if(kind==='chat'){
+      const structured=Boolean(state.skill);
+      const instruction=[state.skill?.prompt,state.style?`视觉风格：${state.style}`:'',text,structured?'输出严格JSON分镜计划，字段为title和shots。每镜包含title,prompt,kind(image/video/text),duration(4–15整数秒)，caption；1–12镜。不得包含执行代码或直接提交收费任务。':''].filter(Boolean).join('\n');
+      await panels.generate('chat',instruction,state.attached,{userContent:text,attachments:[...state.attached],options:{structured}});
+    }else{
+      // 图片/视频生成：从提示词提取比例和张数，按图片/视频走真实生成报价
+      const rm=text.match(/(\d+):(\d+)/);
+      const ratio=rm?rm[1]+':'+rm[2]:(kind==='video'?'9:16':'16:9');
+      const cm=text.match(/(\d+)\s*张/);
+      const count=kind==='image'?(cm?Math.min(4,Math.max(1,Number(cm[1]))):1):1;
+      const [rw,rh]=ratio.split(':').map(Number);
+      const size=kind==='image'?2048:1024;
+      const width=rw>=rh?size:Math.round(size*rw/rh/16)*16;
+      const height=rh>=rw?size:Math.round(size*rh/rw/16)*16;
+      const options=kind==='image'?{width,height,ratio,count}:{mode:state.attached.length?'first_frame':'text',duration:5,resolution:'480p',ratio,width,height};
+      await panels.generate(kind,text,state.attached,{userContent:text,attachments:[...state.attached],options});
+    }
+    break;
+  }
   case 'edit-image':panels.generationDialog('image',n,'基于参考图进行修改，保留未指定修改的商品特征。');break;
   case 'erase':panels.annotate(n,{erase:true});break;
   case 'advanced-3d':panels.featureStatus('AI 3D 预演','该能力需要可用的专用3D生成或预演服务。当前未配置对应服务，不会用几何占位物冒充AI生成。可先使用本地3D导演台进行构图和镜头预演。');break;
@@ -236,7 +264,7 @@ $('#node-prompt').addEventListener('input',e=>{if(e.target.id==='node-prompt-inp
 $('#minimap').addEventListener('click',e=>{const b=bounds(),r=e.currentTarget.getBoundingClientRect(),scale=Math.min(160/(b.w+60),90/(b.h+60));mutate(p=>{p.settings.panX=innerWidth/2-(b.x+(e.clientX-r.left-10)/scale)*p.settings.zoom;p.settings.panY=innerHeight/2-(b.y+(e.clientY-r.top-10)/scale)*p.settings.zoom;},{history:false});});
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 window.addEventListener('resize',()=>{if(state.project){renderNodeTools();renderMinimap();}});
-const fills={'#projectbar [data-action="share"]':'share','[data-action="project-menu"]':'more','[data-action="conversations"]':'more','[data-action="confirmation"]':'sliders','#chat [data-action="collapse-chat"]':'collapse','[data-action="expand-chat"].icon':'expand','[data-action="upload-chat"]':'plus','[data-action="styles"]':'style','[data-action="assets"].icon':'asset','[data-action="templates"].icon':'bulb','[data-action="send"]':'arrow','[data-action="add-menu"]':'plus','[data-action="assets"][aria-label="资产库"]':'asset','[data-action="tool-menu"]':'select','[data-action="settings"]':'settings','[data-action="draw"]':'paint','[data-action="minimap"]':'map'};
+const fills={'#projectbar [data-action="share"]':'share','[data-action="project-menu"]':'more','[data-action="conversations"]':'more','[data-action="confirmation"]':'sliders','#chat [data-action="collapse-chat"]':'collapse','[data-action="expand-chat"].icon':'expand','[data-action="upload-chat"]':'plus','[data-action="styles"]':'style','[data-action="assets"].icon':'asset','[data-action="templates"].icon':'bulb','[data-action="send"]':'arrow','[data-action="add-menu"]':'plus','[data-action="assets"][aria-label="资产库"]':'asset','[data-action="tool-menu"]':'select','[data-action="settings"]':'settings','[data-action="draw"]':'paint','[data-action="minimap"]':'map','[data-action="tasks"]':'clock'};
 for(const [selector,name]of Object.entries(fills))$$(selector).forEach(el=>el.innerHTML=icon(name));$$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 async function boot(){try{
   state.status=await api('/api/status');
@@ -245,8 +273,9 @@ async function boot(){try{
 }catch(e){toast(e.message);$('#save-status').textContent='连接失败';panels.featureStatus('无法打开工作空间',e.message);}}
 // 默认提示词：预填到 Agent 对话框，用户可修改或删掉
 const DEFAULT_AGENT_PROMPT='生成场景图（1 张），水上人物划桨板场景，水上运动风格，比例为3:4。';
-// 搜索框带来的提示词优先于默认提示词
+// 搜索框带来的提示词优先于默认提示词；mode 决定首条消息的生成类型
 const incomingPrompt=new URLSearchParams(location.search).get('prompt');
+let _pendingMode=new URLSearchParams(location.search).get('mode')||'';
 $('#chat-input').value=incomingPrompt||DEFAULT_AGENT_PROMPT;
 boot();
 export {api,state};
