@@ -126,7 +126,12 @@ export default function GaodingSearch() {
       showToast("请先描述你的想法");
       return;
     }
-    showToast("需求已记录（待接入生成）");
+    // 跳转到 Oioi 画布，预填提示词与模式，触发真实生成（画布内确认报价后生成）
+    const params = new URLSearchParams({
+      prompt: prompt.trim(),
+      mode,
+    });
+    window.location.href = `/oioi?${params.toString()}`;
   };
 
   return (

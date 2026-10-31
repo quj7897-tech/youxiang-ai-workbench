@@ -241,10 +241,12 @@ for(const [selector,name]of Object.entries(fills))$$(selector).forEach(el=>el.in
 async function boot(){try{
   state.status=await api('/api/status');
   if(location.pathname.startsWith('/oioi/shared/')){const result=await api('/api/shared/'+location.pathname.split('/')[3]);state.project=result.project;state.assets=result.assets;state.readonly=true;document.body.classList.add('readonly');$('#save-status').textContent='只读分享';render();fit();return;}
-  const id=location.pathname.match(/^\/oioi\/space\/([^/]+)/)?.[1]||originalId;await loadProject(id);panels.startPolling();
+  const id=location.pathname.match(/^\/oioi\/space\/([^/]+)/)?.[1]||originalId;await loadProject(id);if(incomingPrompt){mutate(p=>p.settings.chatExpanded=true,{history:false});}panels.startPolling();
 }catch(e){toast(e.message);$('#save-status').textContent='连接失败';panels.featureStatus('无法打开工作空间',e.message);}}
 // 默认提示词：预填到 Agent 对话框，用户可修改或删掉
 const DEFAULT_AGENT_PROMPT='生成场景图（1 张），水上人物划桨板场景，水上运动风格，比例为3:4。';
-$('#chat-input').value=DEFAULT_AGENT_PROMPT;
+// 搜索框带来的提示词优先于默认提示词
+const incomingPrompt=new URLSearchParams(location.search).get('prompt');
+$('#chat-input').value=incomingPrompt||DEFAULT_AGENT_PROMPT;
 boot();
 export {api,state};

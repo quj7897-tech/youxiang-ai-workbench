@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 // Oioi 画布编辑器：已并入工作台后端（同一进程、同一数据库、单用户 default），
 // 由工作台后端在 /oioi 路径下同源提供。这里用 iframe 嵌入该路径，
@@ -13,12 +14,22 @@ const OIOI_PATH = "/oioi/";
 
 export default function OioiPage() {
   const [host, setHost] = useState<string | null>(null);
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     setHost(window.location.hostname || "localhost");
   }, []);
 
-  const oioiUrl = host ? `http://${host}:${OIOI_PORT}${OIOI_PATH}` : null;
+  // 从搜索框带过来的提示词与模式，透传给画布
+  const prompt = searchParams.get("prompt");
+  const mode = searchParams.get("mode");
+  const oioiUrl = host
+    ? `http://${host}:${OIOI_PORT}${OIOI_PATH}${
+        prompt || mode
+          ? `?prompt=${encodeURIComponent(prompt || "")}&mode=${encodeURIComponent(mode || "")}`
+          : ""
+      }`
+    : null;
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-white">
