@@ -35,7 +35,11 @@ export default function GaodingSearch() {
   const [model, setModel] = useState("智能图像");
   const [prompt, setPrompt] = useState("");
   const [toast, setToast] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -121,17 +125,45 @@ export default function GaodingSearch() {
       results.products.length
     : 0;
 
-  const submit = () => {
-    if (!prompt.trim()) {
-      showToast("请先描述你的想法");
+  const addImages = (list: FileList | null) => {
+    if (!list?.length) return;
+    const files = Array.from(list).slice(0, 4);
+    setImageFiles((prev) => [...prev, ...files]);
+    setImagePreviews((prev) => [
+      ...prev,
+      ...files.map((f) => URL.createObjectURL(f)),
+    ]);
+  };
+
+  const removeImage = (index: number) => {
+    setImageFiles((prev) => prev.filter((_, i) => i !== index));
+    setImagePreviews((prev) => {
+      URL.revokeObjectURL(prev[index]);
+      return prev.filter((_, i) => i !== index);
+    });
+  };
+
+  const submit = async () => {
+    if (!prompt.trim() && imageFiles.length === 0) {
+      showToast("请先描述你的想法或添加图片");
       return;
     }
-    // 跳转到 Oioi 画布，预填提示词与模式，触发真实生成（画布内确认报价后生成）
-    const params = new URLSearchParams({
-      prompt: prompt.trim(),
-      mode,
-    });
-    window.location.href = `/oioi?${params.toString()}`;
+    setGenerating(true);
+    try {
+      // 先把添加的图片传到画布素材库，生成时作为参考图
+      const assetIds: string[] = [];
+      for (const f of imageFiles) {
+        const a = await gaodingApi.uploadImage(f);
+        assetIds.push(a.id);
+      }
+      const params = new URLSearchParams({ prompt: prompt.trim(), mode });
+      if (assetIds.length) params.set("image", assetIds.join(","));
+      window.location.href = `/oioi?${params.toString()}`;
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : "图片上传失败，请重试");
+    } finally {
+      setGenerating(false);
+    }
   };
 
   return (
@@ -351,17 +383,46 @@ export default function GaodingSearch() {
           </span>
         </div>
 
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => imageInputRef.current?.click()}
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:border-blue-400"
+          >
+            ＋ 添加图片
+          </button>
+          {imagePreviews.map((src, i) => (
+            <div key={i} className="relative">
+              <img
+                src={src}
+                alt={`图片 ${i + 1}`}
+                className="h-14 w-14 rounded-lg border border-gray-200 object-cover"
+              />
+              <button
+                onClick={() => removeImage(i)}
+                aria-label="移除图片"
+                className="absolute -right-1.5 -top-1.5 h-5 w-5 rounded-full bg-black/70 text-xs text-white"
+              >
+                ×
+              </button>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-3 flex gap-2">
           <input
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && submit()}
+            onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && void submit()}
             placeholder="描述你的灵感，例如：生成场景图，水上人物划桨板场景"
             aria-label="描述你的灵感"
             className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm"
           />
-          <button onClick={submit} className="rounded-xl bg-blue-600 px-4 text-sm text-white hover:bg-blue-700">
-            生成
+          <button
+            onClick={() => void submit()}
+            disabled={generating}
+            className="rounded-xl bg-blue-600 px-4 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+          >
+            {generating ? "生成中…" : "生成"}
           </button>
         </div>
       </div>
@@ -372,6 +433,17 @@ export default function GaodingSearch() {
         accept=".png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif"
         className="hidden"
         onChange={(e) => (retrieval ? void searchByImage(e.target.files) : void searchByImage(e.target.files))}
+      />
+      <input
+        ref={imageInputRef}
+        type="file"
+        accept=".png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif"
+        multiple
+        className="hidden"
+        onChange={(e) => {
+          addImages(e.target.files);
+          e.target.value = "";
+        }}
       />
       {toast && <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-black/80 px-4 py-2 text-sm text-white">{toast}</div>}
     </div>

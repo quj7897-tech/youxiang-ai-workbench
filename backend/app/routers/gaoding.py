@@ -9,13 +9,14 @@ import hashlib
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, File, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from .. import config
 from ..db import get_db
+from ..errors import err
 from ..models import AssetGroup, AssetGroupImage
 from oioi_canvas import server as oioi_server
 
@@ -169,6 +170,21 @@ def _group_result(db: Session, g: AssetGroup):
         "image_count": len(imgs),
         "group_id": g.id,
     }
+
+
+@router.post("/upload-image")
+async def upload_image(file: UploadFile = File(...)):
+    """搜索框「添加图片」：上传图片到画布素材库，返回资产 id，供生成时引用。"""
+    raw = await file.read(20 * 1024 * 1024 + 1)
+    if len(raw) > 20 * 1024 * 1024:
+        return err(413, "FILE_TOO_LARGE", "图片不能超过 20MB")
+    if not raw:
+        return err(400, "EMPTY_FILE", "文件不能为空")
+    try:
+        asset = oioi_server.store_asset("default", file.filename or "图片", raw)
+    except Exception:
+        return err(400, "INVALID_FILE", "文件不是有效的图片或媒体")
+    return asset
 
 
 @router.get("/products")

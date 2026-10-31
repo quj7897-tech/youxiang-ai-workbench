@@ -88,4 +88,12 @@ export const gaodingApi = {
       },
     ).then((d) => d.product);
   },
+  uploadImage: (file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return request<{ id: string; name: string; type: string; url: string }>(
+      "/api/gaoding/upload-image",
+      { method: "POST", body: fd },
+    );
+  },
 };
