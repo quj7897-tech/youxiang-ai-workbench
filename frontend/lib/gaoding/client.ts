@@ -6,6 +6,7 @@ export interface SearchCatalogItem {
   image: string;
   color: string;
   kind: string;
+  route: string;
 }
 
 export interface SearchAssetGroup {
@@ -35,6 +36,9 @@ export interface SearchProduct {
   code: string;
   name: string;
   image: string;
+  images?: { order: number; url: string }[];
+  image_count?: number;
+  group_id?: string;
 }
 
 export interface SearchResults {

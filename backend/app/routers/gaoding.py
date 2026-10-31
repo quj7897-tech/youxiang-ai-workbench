@@ -14,9 +14,12 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from .. import config
 from ..db import get_db
 from ..models import AssetGroup, AssetGroupImage
 from oioi_canvas import server as oioi_server
+
+_GROUP_DIR = config.DATA_DIR / "asset_groups"
 
 router = APIRouter(prefix="/api/gaoding", tags=["gaoding"])
 
@@ -24,15 +27,34 @@ _GAODING_DIR = Path(__file__).resolve().parent.parent / "gaoding_data"
 _CATALOG = json.loads((_GAODING_DIR / "catalog.json").read_text(encoding="utf-8"))
 _PRODUCTS = json.loads((_GAODING_DIR / "products.json").read_text(encoding="utf-8"))
 
+# 目录工具/模块 → 工作台对应功能页路由（搜索结果可点击跳转）
+TOOL_ROUTES = {
+    "商品精修": "/refine",
+    "电商主图套图": "/sets",
+    "主图套图": "/sets",
+    "爆款主图复刻": "/remix",
+    "爆款复刻": "/remix",
+    "商品详情页/A+": "/aplus",
+    "A+ 详情页": "/aplus",
+    "图片变清晰": "/clarify",
+    "UGC口播视频生成": "/video",
+    "爆款视频": "/video",
+    "AI 画布": "/oioi",
+    "图片创作": "/oioi",
+    "视频创作": "/video",
+    "AI 电商": "/sets",
+    "SKILL HUB": "/oioi",
+}
+
 
 def _catalog_entries():
     tools = _CATALOG.get("tools", [])
     modules = _CATALOG.get("modules", [])
     return [
-        {"id": t.get("id", ""), "title": t.get("title", ""), "description": t.get("description", ""), "image": t.get("image", ""), "color": t.get("color", "#f5f7fa"), "kind": "tool"}
+        {"id": t.get("id", ""), "title": t.get("title", ""), "description": t.get("description", ""), "image": t.get("image", ""), "color": t.get("color", "#f5f7fa"), "kind": "tool", "route": TOOL_ROUTES.get(t.get("title", ""), "")}
         for t in tools
     ] + [
-        {"id": f"module-{i}", "title": m.get("title", ""), "description": "", "image": m.get("image", ""), "color": "#f5f7fa", "kind": "module"}
+        {"id": f"module-{i}", "title": m.get("title", ""), "description": "", "image": m.get("image", ""), "color": "#f5f7fa", "kind": "module", "route": TOOL_ROUTES.get(m.get("title", ""), "")}
         for i, m in enumerate(modules)
     ]
 
@@ -129,15 +151,36 @@ def unified_search(q: str = "", db: Session = Depends(get_db)):
     return results
 
 
+def _group_result(db: Session, g: AssetGroup):
+    imgs = (
+        db.query(AssetGroupImage)
+        .filter(AssetGroupImage.group_id == g.id)
+        .order_by(AssetGroupImage.order)
+        .all()
+    )
+    return {
+        "code": g.number,
+        "name": g.name or g.number,
+        "image": f"/api/asset-groups/{g.id}/images/{imgs[0].order}" if imgs else "",
+        "images": [
+            {"order": i.order, "url": f"/api/asset-groups/{g.id}/images/{i.order}"}
+            for i in imgs
+        ],
+        "image_count": len(imgs),
+        "group_id": g.id,
+    }
+
+
 @router.get("/products")
-def search_product_by_code(code: str = ""):
-    q = code.strip().upper()
+def search_product_by_code(code: str = "", db: Session = Depends(get_db)):
+    """按编号检索商品素材库（工作台素材组）。“"""
+    q = code.strip()
     if not q:
         return {"product": None}
-    for p in _PRODUCTS:
-        if p.get("code", "").upper() == q:
-            return {"product": p}
-    return {"product": None}
+    g = db.query(AssetGroup).filter(AssetGroup.number == q).first()
+    if g is None:
+        return {"product": None}
+    return {"product": _group_result(db, g)}
 
 
 class ImageSearch(BaseModel):
@@ -146,7 +189,8 @@ class ImageSearch(BaseModel):
 
 
 @router.post("/products/search-by-image")
-def search_product_by_image(body: ImageSearch):
+def search_product_by_image(body: ImageSearch, db: Session = Depends(get_db)):
+    """以图检索：用上传图片匹配素材库里的图，找到对应素材组。"""
     try:
         raw = base64.b64decode(body.base64, validate=True)
     except Exception:
@@ -154,14 +198,15 @@ def search_product_by_image(body: ImageSearch):
     if not raw:
         return {"product": None}
     h = hashlib.sha256(raw).hexdigest()
-    for p in _PRODUCTS:
-        filename = Path(p.get("image", "")).name
-        path = _GAODING_DIR / "products" / filename
-        try:
-            if hashlib.sha256(path.read_bytes()).hexdigest() == h:
-                return {"product": p}
-        except OSError:
-            continue
+    for g in db.query(AssetGroup).all():
+        for img in db.query(AssetGroupImage).filter(AssetGroupImage.group_id == g.id).all():
+            for ext in config.ALLOWED_EXTENSIONS:
+                path = _GROUP_DIR / g.id / f"{img.order}{ext}"
+                try:
+                    if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == h:
+                        return {"product": _group_result(db, g)}
+                except OSError:
+                    continue
     return {"product": None}
 
 

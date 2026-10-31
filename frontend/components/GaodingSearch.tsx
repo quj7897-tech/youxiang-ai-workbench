@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import catalog from "@/lib/gaoding/catalog.json";
 import { modelConfig } from "@/lib/gaoding/model-config";
@@ -192,12 +193,22 @@ export default function GaodingSearch() {
             上传产品图检索
           </button>
           {productResult && (
-            <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white p-2">
-              <img src={`/api/gaoding/product-image/${productResult.image.split("/").pop()}`} alt={productResult.name} className="h-10 w-10 rounded object-cover" />
+            <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3">
+              <div className="flex gap-1">
+                {(productResult.images && productResult.images.length > 0
+                  ? productResult.images
+                  : [{ order: 0, url: productResult.image }]
+                ).map((img) => (
+                  <img key={img.order} src={img.url} alt={productResult.name} className="h-14 w-14 rounded object-cover" />
+                ))}
+              </div>
               <div>
                 <div className="text-sm font-medium">{productResult.name}</div>
-                <div className="text-xs text-gray-500">{productResult.code}</div>
+                <div className="text-xs text-gray-500">编号 {productResult.code} · {productResult.image_count ?? 1} 张</div>
               </div>
+              <Link href="/assets" className="ml-auto rounded-lg bg-blue-50 px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-100">
+                打开素材库 →
+              </Link>
             </div>
           )}
         </div>
@@ -265,11 +276,21 @@ export default function GaodingSearch() {
             <div>
               <h4 className="mb-1 text-xs font-semibold text-gray-500">AI 工具</h4>
               <div className="flex flex-wrap gap-2">
-                {results.catalog.slice(0, 8).map((c) => (
-                  <span key={c.id} className="rounded-lg border border-gray-100 px-3 py-1 text-sm text-gray-700">
-                    {c.title}
-                  </span>
-                ))}
+                {results.catalog.slice(0, 8).map((c) =>
+                  c.route ? (
+                    <Link
+                      key={c.id}
+                      href={c.route}
+                      className="rounded-lg border border-gray-100 px-3 py-1 text-sm text-blue-600 hover:border-blue-400 hover:bg-blue-50"
+                    >
+                      {c.title} ↗
+                    </Link>
+                  ) : (
+                    <span key={c.id} className="rounded-lg border border-gray-100 px-3 py-1 text-sm text-gray-500">
+                      {c.title}
+                    </span>
+                  ),
+                )}
               </div>
             </div>
           )}
