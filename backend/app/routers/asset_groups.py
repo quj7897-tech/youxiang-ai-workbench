@@ -60,6 +60,32 @@ def create_group(
         if bad is not None:
             return bad
 
+    # 同编号归组：若已存在同编号的组，则把图片追加到该组，而不是新建
+    existing = (
+        db.query(models.AssetGroup)
+        .filter(models.AssetGroup.number == number)
+        .first()
+    )
+    if existing:
+        group_id = existing.id
+        imgs = _images(db, group_id)
+        next_order = max([i.order for i in imgs], default=-1) + 1
+        group_dir = GROUP_DIR / group_id
+        for i, f in enumerate(files):
+            save_upload(f, group_dir, name=str(next_order + i))
+            db.add(
+                models.AssetGroupImage(
+                    id=str(uuid.uuid4()),
+                    group_id=group_id,
+                    order=next_order + i,
+                    filename=Path(f.filename or f"image_{i}").name,
+                )
+            )
+        if name:
+            existing.name = name[:255]
+        db.commit()
+        return _group_dict(existing, _images(db, group_id))
+
     group_id = str(uuid.uuid4())
     db.add(models.AssetGroup(id=group_id, number=number, name=name[:255]))
     db.commit()
