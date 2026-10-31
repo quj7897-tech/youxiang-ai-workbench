@@ -261,6 +261,17 @@ def referenced_assets(p):
  refs=set(n['assetId']for n in p.get('nodes',[])if n.get('assetId'))|set(a for m in p.get('messages',[])for a in m.get('attachments',[])if isinstance(a,str))
  refs.update(n['data']['referenceAssetId']for n in p.get('nodes',[])if isinstance(n.get('data'),dict)and n['data'].get('referenceAssetId'))
  return refs
+@app.delete('/api/assets/{ident}')
+def delete_asset(ident:str,request:Request):
+ user=owner(request)
+ with db()as c:
+  a,path=asset(c,ident,user)
+  for (payload,)in c.execute('SELECT payload FROM projects WHERE owner=?',(user,)):
+   if ident in referenced_assets(json.loads(payload)):fail('ASSET_IN_USE','素材正在被项目使用，请先从画布移除节点后再删除。',409)
+  c.execute('DELETE FROM assets WHERE id=? AND owner=?',(ident,user))
+ try:path.unlink()
+ except OSError:pass
+ return {'deleted':ident}
 @app.get('/api/projects/{ident}/export')
 def export_project(ident:str,request:Request):
  with db()as c:

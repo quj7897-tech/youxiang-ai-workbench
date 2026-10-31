@@ -90,6 +90,16 @@ export default function Home() {
             工作台 + Oioi 画布的统一生成记录，一条时间线看全部
           </p>
         </Link>
+
+        <Link
+          href="/assets"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">商品素材库</div>
+          <p className="mt-2 text-sm text-gray-500">
+            上传商品素材，按编号分组，搜索编号即可定位
+          </p>
+        </Link>
       </div>
     </div>
   );

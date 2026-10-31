@@ -129,6 +129,21 @@ export interface CanvasAsset {
   duration: number | null;
 }
 
+export interface AssetGroupImage {
+  order: number;
+  filename: string;
+  url: string;
+}
+
+export interface AssetGroup {
+  id: string;
+  number: string;
+  name: string;
+  created_at: string | null;
+  image_count: number;
+  images: AssetGroupImage[];
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // 只对查询类请求（GET）重试，避免 POST 重复提交任务
   const method = (init?.method ?? "GET").toUpperCase();
@@ -253,5 +268,16 @@ export const api = {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url, name: name || "工作台结果" }),
       },
+    ),
+  createAssetGroup: (number: string, name: string, files: File[]) => {
+    const fd = new FormData();
+    fd.append("number", number);
+    fd.append("name", name);
+    files.forEach((f) => fd.append("files", f));
+    return request<AssetGroup>("/api/asset-groups", { method: "POST", body: fd });
+  },
+  listAssetGroups: (search?: string) =>
+    request<{ items: AssetGroup[] }>(
+      `/api/asset-groups${search ? `?search=${encodeURIComponent(search)}` : ""}`,
     ),
 };

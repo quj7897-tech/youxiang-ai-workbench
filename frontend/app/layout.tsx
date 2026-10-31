@@ -45,6 +45,9 @@ export default function RootLayout({
               <Link href="/history" className="hover:text-blue-600">
                 生成历史
               </Link>
+              <Link href="/assets" className="hover:text-blue-600">
+                商品素材库
+              </Link>
             </div>
           </div>
         </nav>
