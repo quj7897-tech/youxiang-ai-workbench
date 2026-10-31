@@ -7,10 +7,13 @@
 
 import json
 
+import httpx
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from ..db import get_db
+from ..errors import err
 from ..models import (
     AplusImage,
     AplusJob,
@@ -201,3 +204,31 @@ def canvas_assets():
         )
     items.sort(key=lambda x: x.get("name") or "", reverse=True)
     return {"items": items}
+
+
+class CanvasImport(BaseModel):
+    url: str = Field(min_length=1, max_length=500)
+    name: str = Field(default="工作台结果", max_length=150)
+
+
+@router.post("/canvas/import")
+def import_to_canvas(body: CanvasImport):
+    """把工作台的生图结果导入画布素材库（用户数据互通的反向：工作台图进画布）。"""
+    # 安全约束：只允许导入工作台自己的结果路径（/api/...），防 SSRF
+    if not body.url.startswith("/api/"):
+        return err(400, "INVALID_URL", "只能导入工作台生成结果")
+    try:
+        with httpx.Client(base_url="http://127.0.0.1:8011", timeout=120, trust_env=False) as client:
+            resp = client.get(body.url)
+            if resp.status_code != 200:
+                return err(404, "RESULT_NOT_FOUND", "结果不存在")
+            raw = resp.content
+    except httpx.HTTPError:
+        return err(502, "FETCH_FAILED", "读取结果失败")
+    if not raw:
+        return err(400, "EMPTY_RESULT", "结果内容为空")
+    try:
+        asset = oioi_server.store_asset("default", body.name, raw)
+    except Exception:
+        return err(400, "IMPORT_FAILED", "导入画布素材库失败")
+    return asset

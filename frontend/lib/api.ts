@@ -245,4 +245,13 @@ export const api = {
   getVideoScenes: () => request<{ scenes: string[] }>("/api/videos/scenes"),
   getHistory: () => request<{ items: HistoryItem[] }>("/api/history"),
   getCanvasAssets: () => request<{ items: CanvasAsset[] }>("/api/canvas/assets"),
+  importToCanvas: (url: string, name?: string) =>
+    request<{ id: string; name: string; type: string; url: string }>(
+      "/api/canvas/import",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, name: name || "工作台结果" }),
+      },
+    ),
 };

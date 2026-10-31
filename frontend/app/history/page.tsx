@@ -33,6 +33,8 @@ export default function HistoryPage() {
   const [items, setItems] = useState<HistoryItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<HistoryItem | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [importMsg, setImportMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -53,10 +55,38 @@ export default function HistoryPage() {
   }, [load]);
 
   const openItem = (it: HistoryItem) => {
-    if (it.results.length > 0) setSelected(it);
+    if (it.results.length > 0) {
+      setSelected(it);
+      setImportMsg(null);
+    }
   };
 
-  const closeModal = () => setSelected(null);
+  const closeModal = () => {
+    setSelected(null);
+    setImportMsg(null);
+  };
+
+  const importToCanvas = useCallback(async () => {
+    if (!selected || selected.source !== "workbench" || selected.results.length === 0) return;
+    setImporting(true);
+    setImportMsg(null);
+    let ok = 0;
+    try {
+      for (const r of selected.results) {
+        await api.importToCanvas(r.url, `${selected.type}-${selected.name || "结果"}`);
+        ok += 1;
+      }
+      setImportMsg(`已加入画布素材库（${ok} 个）`);
+    } catch (e) {
+      const msg =
+        e && typeof e === "object" && "userMessage" in e
+          ? String((e as { userMessage: string }).userMessage)
+          : "导入失败";
+      setImportMsg(msg);
+    } finally {
+      setImporting(false);
+    }
+  }, [selected]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -137,7 +167,7 @@ export default function HistoryPage() {
             className="max-h-[85vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <div className="text-lg font-semibold">{selected.type}</div>
                 <div className="mt-1 text-sm text-gray-500">
@@ -145,13 +175,27 @@ export default function HistoryPage() {
                   {new Date(selected.created_at).toLocaleString("zh-CN")}
                 </div>
               </div>
-              <button
-                onClick={closeModal}
-                className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-600 hover:border-blue-400"
-              >
-                关闭 ✕
-              </button>
+              <div className="flex items-center gap-2">
+                {selected.source === "workbench" && (
+                  <button
+                    onClick={importToCanvas}
+                    disabled={importing}
+                    className="rounded-lg border border-blue-300 px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50 disabled:opacity-50"
+                  >
+                    {importing ? "导入中…" : "加入画布"}
+                  </button>
+                )}
+                <button
+                  onClick={closeModal}
+                  className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-600 hover:border-blue-400"
+                >
+                  关闭 ✕
+                </button>
+              </div>
             </div>
+            {importMsg && (
+              <p className="mb-3 text-sm text-green-600">{importMsg}</p>
+            )}
             <div
               className={`grid gap-4 ${
                 selected.results.length === 1
