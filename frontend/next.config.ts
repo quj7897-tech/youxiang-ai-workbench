@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         source: "/api/:path*",
         destination: `${BACKEND_URL}/api/:path*`,
       },
+      {
+        // Oioi 画布资源（图片/视频）经前端同源代理，供生成历史页展示结果
+        source: "/oioi/:path*",
+        destination: `${BACKEND_URL}/oioi/:path*`,
+      },
     ];
   },
 };

@@ -32,6 +32,7 @@ const STATUS_COLOR: Record<string, string> = {
 export default function HistoryPage() {
   const [items, setItems] = useState<HistoryItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<HistoryItem | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -51,13 +52,19 @@ export default function HistoryPage() {
     load();
   }, [load]);
 
+  const openItem = (it: HistoryItem) => {
+    if (it.results.length > 0) setSelected(it);
+  };
+
+  const closeModal = () => setSelected(null);
+
   return (
     <div className="flex flex-col gap-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">生成历史</h1>
           <p className="mt-1 text-gray-500">
-            工作台与 Oioi 画布的统一生成记录（生成历史互通）
+            工作台与 Oioi 画布的统一生成记录（点击有结果的记录查看生图结果）
           </p>
         </div>
         <button
@@ -76,36 +83,93 @@ export default function HistoryPage() {
         <p className="text-sm text-gray-500">暂无生成记录。</p>
       ) : (
         <div className="flex flex-col gap-2">
-          {items.map((it) => (
-            <div
-              key={`${it.source}-${it.id}`}
-              className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 px-4 py-3"
-            >
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs ${
-                  it.source === "canvas"
-                    ? "bg-purple-50 text-purple-700"
-                    : "bg-blue-50 text-blue-700"
+          {items.map((it) => {
+            const hasResult = it.results.length > 0;
+            return (
+              <button
+                key={`${it.source}-${it.id}`}
+                onClick={() => openItem(it)}
+                disabled={!hasResult}
+                className={`flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 text-left ${
+                  hasResult
+                    ? "border-gray-200 hover:border-blue-400 hover:bg-blue-50/40"
+                    : "border-gray-100 opacity-60"
                 }`}
               >
-                {it.source === "canvas" ? "画布" : "工作台"}
-              </span>
-              <span className="text-sm font-medium text-gray-900">{it.type}</span>
-              {it.name && (
-                <span className="max-w-[240px] truncate text-sm text-gray-500">
-                  {it.name}
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs ${
+                    it.source === "canvas"
+                      ? "bg-purple-50 text-purple-700"
+                      : "bg-blue-50 text-blue-700"
+                  }`}
+                >
+                  {it.source === "canvas" ? "画布" : "工作台"}
                 </span>
-              )}
-              <span
-                className={`text-sm ${STATUS_COLOR[it.status] ?? "text-gray-600"}`}
+                <span className="text-sm font-medium text-gray-900">{it.type}</span>
+                {it.name && (
+                  <span className="max-w-[240px] truncate text-sm text-gray-500">
+                    {it.name}
+                  </span>
+                )}
+                <span
+                  className={`text-sm ${STATUS_COLOR[it.status] ?? "text-gray-600"}`}
+                >
+                  {STATUS_LABEL[it.status] ?? it.status}
+                </span>
+                <span className="ml-auto text-sm text-gray-400">
+                  {new Date(it.created_at).toLocaleString("zh-CN")}
+                </span>
+                {hasResult && (
+                  <span className="text-sm text-blue-600">查看结果 →</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-6"
+          onClick={closeModal}
+        >
+          <div
+            className="max-h-[85vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <div className="text-lg font-semibold">{selected.type}</div>
+                <div className="mt-1 text-sm text-gray-500">
+                  {selected.name} ·{" "}
+                  {new Date(selected.created_at).toLocaleString("zh-CN")}
+                </div>
+              </div>
+              <button
+                onClick={closeModal}
+                className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-600 hover:border-blue-400"
               >
-                {STATUS_LABEL[it.status] ?? it.status}
-              </span>
-              <span className="ml-auto text-sm text-gray-400">
-                {new Date(it.created_at).toLocaleString("zh-CN")}
-              </span>
+                关闭 ✕
+              </button>
             </div>
-          ))}
+            <div
+              className={`grid gap-4 ${
+                selected.results.length === 1
+                  ? "grid-cols-1"
+                  : "grid-cols-1 sm:grid-cols-2"
+              }`}
+            >
+              {selected.results.map((r, i) => (
+                <div key={i} className="overflow-hidden rounded-lg border border-gray-200">
+                  {r.type === "video" ? (
+                    <video src={r.url} controls className="w-full" />
+                  ) : (
+                    <img src={r.url} alt={`${selected.type} 结果 ${i + 1}`} className="w-full" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </div>

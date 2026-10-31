@@ -104,6 +104,11 @@ export interface VideoCreated {
   scenes: string[];
 }
 
+export interface HistoryResult {
+  type: "image" | "video";
+  url: string;
+}
+
 export interface HistoryItem {
   id: string;
   source: "workbench" | "canvas";
@@ -111,6 +116,7 @@ export interface HistoryItem {
   status: string;
   name: string;
   created_at: string;
+  results: HistoryResult[];
 }
 
 export interface CanvasAsset {

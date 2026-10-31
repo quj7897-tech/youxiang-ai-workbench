@@ -2,6 +2,7 @@
 
 数据互通的核心之一——生成历史互通。工作台任务存于 app.db（SQLAlchemy），
 画布任务存于 oioi_canvas/data/workspace.sqlite3（raw SQLite），这里合并返回。
+每条记录附带 results（生图结果地址），供前端点击查看结果。
 """
 
 import json
@@ -10,7 +11,16 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import AplusJob, ClarifyJob, Job, RemixJob, SetJob, VideoJob
+from ..models import (
+    AplusImage,
+    AplusJob,
+    ClarifyJob,
+    Job,
+    RemixJob,
+    SetImage,
+    SetJob,
+    VideoJob,
+)
 from oioi_canvas import server as oioi_server
 
 router = APIRouter(prefix="/api", tags=["history"])
@@ -29,10 +39,18 @@ CANVAS_KIND_LABEL = {
 }
 
 
+def _from_ts(ts):
+    from datetime import datetime, timezone
+
+    # SQLite 读取的工作台 created_at 是 naive datetime，这里也转成 naive UTC，
+    # 避免排序时 offset-naive 与 offset-aware 混用报错。
+    return datetime.fromtimestamp(ts, tz=timezone.utc).replace(tzinfo=None)
+
+
 def _workbench_entries(db: Session):
     entries = []
 
-    def add(model, label, name_fn):
+    def add(model, label, name_fn, results_fn):
         for row in db.query(model).all():
             created = getattr(row, "created_at", None)
             if created is None:
@@ -45,15 +63,67 @@ def _workbench_entries(db: Session):
                     "status": row.status,
                     "name": name_fn(row),
                     "created_at": created,
+                    "results": results_fn(row),
                 }
             )
 
-    add(Job, "商品精修", lambda r: r.original_filename)
-    add(SetJob, "主图套图", lambda r: r.original_filename)
-    add(RemixJob, "爆款复刻", lambda r: r.product_filename or r.reference_filename)
-    add(ClarifyJob, "图片变清晰", lambda r: r.original_filename)
-    add(AplusJob, "A+ 详情页", lambda r: r.original_filename)
-    add(VideoJob, "爆款视频", lambda r: r.original_filename)
+    def single_result(url_template, kind="image"):
+        def fn(row):
+            if row.status != "COMPLETED":
+                return []
+            return [{"type": kind, "url": url_template.format(id=row.id)}]
+        return fn
+
+    def set_results(db, model, job_attr, url_template):
+        def fn(row):
+            imgs = (
+                db.query(model)
+                .filter(getattr(model, job_attr) == row.id, model.status == "COMPLETED")
+                .order_by(model.order)
+                .all()
+            )
+            return [
+                {"type": "image", "url": url_template.format(job_id=row.id, order=i.order)}
+                for i in imgs
+            ]
+        return fn
+
+    add(
+        Job,
+        "商品精修",
+        lambda r: r.original_filename,
+        single_result("/api/jobs/{id}/result"),
+    )
+    add(
+        SetJob,
+        "主图套图",
+        lambda r: r.original_filename,
+        set_results(db, SetImage, "set_job_id", "/api/setjobs/{job_id}/images/{order}"),
+    )
+    add(
+        RemixJob,
+        "爆款复刻",
+        lambda r: r.product_filename or r.reference_filename,
+        single_result("/api/remix/{id}/result"),
+    )
+    add(
+        ClarifyJob,
+        "图片变清晰",
+        lambda r: r.original_filename,
+        single_result("/api/clarify/{id}/result"),
+    )
+    add(
+        AplusJob,
+        "A+ 详情页",
+        lambda r: r.original_filename,
+        set_results(db, AplusImage, "aplus_job_id", "/api/aplus/{job_id}/images/{order}"),
+    )
+    add(
+        VideoJob,
+        "爆款视频",
+        lambda r: r.original_filename,
+        single_result("/api/videos/{id}/result", kind="video"),
+    )
     return entries
 
 
@@ -71,6 +141,11 @@ def _canvas_entries():
         created = j.get("createdAt")
         if not created:
             continue
+        results = [
+            {"type": a.get("type", "image"), "url": a.get("url")}
+            for a in j.get("resultAssets", [])
+            if a.get("url")
+        ]
         entries.append(
             {
                 "id": j.get("id"),
@@ -79,17 +154,10 @@ def _canvas_entries():
                 "status": j.get("status"),
                 "name": j.get("kind") or "",
                 "created_at": _from_ts(created),
+                "results": results,
             }
         )
     return entries
-
-
-def _from_ts(ts):
-    from datetime import datetime, timezone
-
-    # SQLite 读取的工作台 created_at 是 naive datetime，这里也转成 naive UTC，
-    # 避免排序时 offset-naive 与 offset-aware 混用报错。
-    return datetime.fromtimestamp(ts, tz=timezone.utc).replace(tzinfo=None)
 
 
 @router.get("/history")
