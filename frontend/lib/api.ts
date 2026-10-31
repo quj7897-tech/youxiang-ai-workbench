@@ -104,6 +104,25 @@ export interface VideoCreated {
   scenes: string[];
 }
 
+export interface HistoryItem {
+  id: string;
+  source: "workbench" | "canvas";
+  type: string;
+  status: string;
+  name: string;
+  created_at: string;
+}
+
+export interface CanvasAsset {
+  id: string;
+  name: string;
+  type: string;
+  url: string;
+  width: number | null;
+  height: number | null;
+  duration: number | null;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // 只对查询类请求（GET）重试，避免 POST 重复提交任务
   const method = (init?.method ?? "GET").toUpperCase();
@@ -218,4 +237,6 @@ export const api = {
   },
   getVideo: (id: string) => request<VideoJob>(`/api/videos/${id}`),
   getVideoScenes: () => request<{ scenes: string[] }>("/api/videos/scenes"),
+  getHistory: () => request<{ items: HistoryItem[] }>("/api/history"),
+  getCanvasAssets: () => request<{ items: CanvasAsset[] }>("/api/canvas/assets"),
 };

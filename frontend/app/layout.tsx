@@ -42,6 +42,9 @@ export default function RootLayout({
               <Link href="/oioi" className="hover:text-blue-600">
                 Oioi 画布
               </Link>
+              <Link href="/history" className="hover:text-blue-600">
+                生成历史
+              </Link>
             </div>
           </div>
         </nav>

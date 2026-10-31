@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-// Oioi 画布编辑器：通过 iframe 无侵入嵌入「已跑通的 Oioi 工作空间」（独立本地服务，端口 8768）。
-// 该网页代码完全保持不变，仅做嵌入；使用前需保证 8768 服务在运行。
+// Oioi 画布编辑器：已并入工作台后端（同一进程、同一数据库、单用户 default），
+// 由工作台后端在 /oioi 路径下同源提供。这里用 iframe 嵌入该路径，
+// 画布界面与功能保持原样，数据与工作台互通（生成历史 + 用户数据同源）。
 //
-// 关键点：iframe 必须与主页面使用相同主机名（同 localhost 或同 127.0.0.1），
-// 否则 Oioi 的 SameSite=strict 会话 cookie 无法在跨站 iframe 中发送，
-// 会导致上传素材「找不到」、保存失败。因此这里按当前页面主机名动态拼接地址。
-const OIOI_PORT = "8768";
+// iframe 地址跟随主页面主机名（localhost 或 127.0.0.1），保证请求同主机名、Origin 校验通过。
+const OIOI_PORT = "8011";
+const OIOI_PATH = "/oioi/";
 
 export default function OioiPage() {
   const [host, setHost] = useState<string | null>(null);
@@ -18,7 +18,7 @@ export default function OioiPage() {
     setHost(window.location.hostname || "localhost");
   }, []);
 
-  const oioiUrl = host ? `http://${host}:${OIOI_PORT}/` : null;
+  const oioiUrl = host ? `http://${host}:${OIOI_PORT}${OIOI_PATH}` : null;
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-white">

@@ -6,12 +6,14 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .db import init_db
-from .routers import aplus, clarify, jobs, remix, setjobs, video
+from .routers import aplus, clarify, history, jobs, remix, setjobs, video
+from oioi_canvas import server as oioi_server
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
+    oioi_server.init()
     yield
 
 
@@ -40,6 +42,7 @@ app.include_router(remix.router)
 app.include_router(clarify.router)
 app.include_router(aplus.router)
 app.include_router(video.router)
+app.include_router(history.router)
 
 
 @app.get("/api/templates")
@@ -52,3 +55,7 @@ def list_templates():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+# Oioi 画布：作为子应用挂载到 /oioi，与工作台同源（同一后端进程、同一端口、同一数据库目录）
+app.mount("/oioi", oioi_server.app)

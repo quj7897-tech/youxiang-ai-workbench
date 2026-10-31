@@ -77,7 +77,17 @@ export default function Home() {
         >
           <div className="text-lg font-semibold">Oioi 画布编辑</div>
           <p className="mt-2 text-sm text-gray-500">
-            自由画布编辑器：拖拽图片、画笔标注、Agent 分镜（嵌入已跑通的 Oioi 工作空间）
+            自由画布编辑器：拖拽图片、画笔标注、Agent 分镜（与工作台同源、数据互通）
+          </p>
+        </Link>
+
+        <Link
+          href="/history"
+          className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400"
+        >
+          <div className="text-lg font-semibold">生成历史</div>
+          <p className="mt-2 text-sm text-gray-500">
+            工作台 + Oioi 画布的统一生成记录，一条时间线看全部
           </p>
         </Link>
       </div>
