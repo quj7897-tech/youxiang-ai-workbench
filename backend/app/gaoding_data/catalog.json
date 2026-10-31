@@ -1,0 +1,2614 @@
+{
+  "logo": "/assets/0a40d2c0c2bf.svg",
+  "hero": "/assets/27e48c9d328c.png",
+  "glow": "/assets/e327ca68913e.png",
+  "quick": [
+    {
+      "title": "4K商拍精修",
+      "image": "/assets/8b39a3fc6b54.jpg"
+    },
+    {
+      "title": "全套主图直出",
+      "image": "/assets/f2534232dbed.jpg"
+    },
+    {
+      "title": "详情页整套生成",
+      "image": "/assets/101f4bbf8dfa.jpg"
+    },
+    {
+      "title": "直播间套装生成",
+      "image": "/assets/2d42ee5b71ef.jpg"
+    }
+  ],
+  "modules": [
+    {
+      "title": "AI 画布",
+      "image": "/assets/c37aa10b3d0b.png"
+    },
+    {
+      "title": "AI 电商",
+      "image": "/assets/e28e1970ed4a.png"
+    },
+    {
+      "title": "视频创作",
+      "image": "/assets/9046d2472289.svg"
+    },
+    {
+      "title": "图片创作",
+      "image": "/assets/b8142a0df113.svg"
+    },
+    {
+      "title": "AI 改图",
+      "image": "/assets/31d0bb02094a.svg"
+    },
+    {
+      "title": "AI 改字",
+      "image": "/assets/9af354bf9ce6.svg"
+    },
+    {
+      "title": "SKILL HUB",
+      "image": "/assets/9bb71b546ea2.svg"
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-0",
+      "title": "电商主图套图",
+      "description": "上传产品图，生成全套主图",
+      "icon": "/assets/40a7d914a941.jpg",
+      "image": "/assets/7dc39877e0f7.png",
+      "color": "rgb(225, 230, 221)"
+    },
+    {
+      "id": "tool-1",
+      "title": "商品精修",
+      "description": "智能精修，高清画质输出",
+      "icon": "/assets/2e643ce979de.jpg",
+      "image": "/assets/3bc2c52a2658.png",
+      "color": "rgb(221, 226, 241)"
+    },
+    {
+      "id": "tool-2",
+      "title": "爆款主图复刻",
+      "description": "一键复刻热卖主图",
+      "icon": "/assets/37590841e4f0.jpg",
+      "image": "/assets/5ef00fd7181e.png",
+      "color": "rgb(231, 221, 213)"
+    },
+    {
+      "id": "tool-3",
+      "title": "商品详情页/A+",
+      "description": "智能生成高转化详情",
+      "icon": "/assets/48ab18974dae.jpg",
+      "image": "/assets/398a838bb7b4.png",
+      "color": "rgb(231, 221, 213)"
+    },
+    {
+      "id": "tool-4",
+      "title": "图片翻译",
+      "description": "多国语言一键翻译",
+      "icon": "/assets/92e663c7c155.jpg",
+      "image": "/assets/e86f8564a896.png",
+      "color": "rgb(200, 222, 216)"
+    },
+    {
+      "id": "tool-5",
+      "title": "商品场景图",
+      "description": "精准识别产品，适配场景图",
+      "icon": "/assets/67ae07fe36f0.jpg",
+      "image": "/assets/1410fb1516da.png",
+      "color": "rgb(232, 222, 214)"
+    },
+    {
+      "id": "tool-6",
+      "title": "电商海报",
+      "description": "一键生成爆款电商海报",
+      "icon": "/assets/81254d872a0d.png",
+      "image": "/assets/856d6e3cbcda.png",
+      "color": "rgb(222, 225, 237)"
+    },
+    {
+      "id": "tool-7",
+      "title": "模特试衣",
+      "description": "平铺图一键上身试穿",
+      "icon": "/assets/861f03f27aaf.jpg",
+      "image": "/assets/a8ed118b5f76.png",
+      "color": "rgb(231, 224, 218)"
+    },
+    {
+      "id": "tool-8",
+      "title": "换模特",
+      "description": "自由更换模特",
+      "icon": "/assets/e243387acf53.jpg",
+      "image": "/assets/dbf2fc2ea97f.png",
+      "color": "rgb(226, 216, 239)"
+    },
+    {
+      "id": "tool-9",
+      "title": "模特换背景",
+      "description": "一键替换不同风格背景",
+      "icon": "/assets/82b455e25182.jpg",
+      "image": "/assets/8aa43389a7b8.png",
+      "color": "rgb(207, 220, 240)"
+    },
+    {
+      "id": "tool-10",
+      "title": "UGC口播视频生成",
+      "description": "网红博主帮你带货",
+      "icon": "/assets/b3e558c8128b.jpg",
+      "image": "/assets/7d6083a68551.png",
+      "color": "rgb(228, 226, 242)"
+    },
+    {
+      "id": "tool-11",
+      "title": "姿势裂变",
+      "description": "一键裂变多角度姿势图",
+      "icon": "/assets/55cdd7172283.jpg",
+      "image": "/assets/41ccde0e37b6.png",
+      "color": "rgb(225, 230, 221)"
+    },
+    {
+      "id": "tool-12",
+      "title": "万物穿戴",
+      "description": "服饰一键上身穿戴",
+      "icon": "/assets/7e5fe09e5296.jpg",
+      "image": "/assets/5560c28e2e45.png",
+      "color": "rgb(220, 222, 237)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "电商工作流",
+      "description": "上传产品图，多节点一键运行",
+      "images": [
+        "/assets/263a7b7c69c9.jpg",
+        "/assets/20443d3fd24c.jpg",
+        "/assets/6ae8dd0b73c6.jpg",
+        "/assets/a7a1e34d6e0b.png",
+        "/assets/1e22f6030f2e.png",
+        "/assets/fdd7a67319ff.png",
+        "/assets/5d084c73cb6c.png",
+        "/assets/6223e3c31265.png",
+        "/assets/12f81cd9664d.png",
+        "/assets/e4bb3e399bff.png",
+        "/assets/411034359a51.png",
+        "/assets/684c1e2eba54.png",
+        "/assets/042179f39bab.png"
+      ],
+      "href": "/product",
+      "sizes": [
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        },
+        {
+          "width": 214.34375,
+          "height": 323.984375
+        }
+      ]
+    },
+    {
+      "title": "节点主图营销灵感",
+      "description": "一套模板全店换装，节日营销快人一步",
+      "images": [
+        "/assets/0f2f3e63c9b3.jpeg",
+        "/assets/9c9c8247ab7a.jpeg",
+        "/assets/03f0a187c436.jpeg",
+        "/assets/efc903f35dd5.jpeg",
+        "/assets/b6a3576700c1.jpeg",
+        "/assets/6f6bc4058356.jpeg",
+        "/assets/e0c4414e7a66.jpeg",
+        "/assets/de2469f4d65f.png",
+        "/assets/db62d66a7d32.png",
+        "/assets/9739053584cf.jpeg",
+        "/assets/d56cd85a5bfd.jpeg",
+        "/assets/61ba46f17348.jpeg",
+        "/assets/c8a73f06bc42.png",
+        "/assets/173740bf7f34.png",
+        "/assets/f6b1a312b974.png"
+      ],
+      "href": "https://www.gaoding.art/product?topic=course-dacu",
+      "sizes": [
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        },
+        {
+          "width": 220,
+          "height": 220
+        }
+      ]
+    },
+    {
+      "title": "货架电商爆款主图灵感",
+      "description": "一键套用高点击主图模板，货架流量尽在掌握",
+      "images": [
+        "/assets/a7c1b2a1820a.jpeg",
+        "/assets/434e335d7b64.jpeg",
+        "/assets/b4c902358f14.jpeg",
+        "/assets/6c4cb15b28cc.jpeg",
+        "/assets/c7828deef785.jpeg",
+        "/assets/ac989eb90214.jpeg",
+        "/assets/1eb866adf69f.jpeg",
+        "/assets/e66d97782f76.jpeg"
+      ],
+      "href": "https://www.gaoding.art/product?topic=course-dacu",
+      "sizes": [
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "电商卖点转化主图灵感",
+      "description": "一句卖点锁定购买理由，痛点用户一步转化；",
+      "images": [
+        "/assets/7c784fd7f3b5.jpeg",
+        "/assets/7dfec76efd8d.jpeg",
+        "/assets/0c3eac1b3428.jpeg",
+        "/assets/c1243f8ab6c4.jpeg",
+        "/assets/060e46510179.png",
+        "/assets/31f571f9fdc5.jpeg",
+        "/assets/dda06b3a6175.jpeg"
+      ],
+      "href": "https://www.gaoding.art/product?topic=course-dacu",
+      "sizes": [
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "高质感场景种草主图灵感",
+      "description": "构图质感对标大牌，搜索位一眼跳出同质化；",
+      "images": [
+        "/assets/d606898a872b.jpeg",
+        "/assets/85f8facfe087.jpeg",
+        "/assets/baca89136002.jpeg",
+        "/assets/7e2b2491aa81.jpeg",
+        "/assets/2d415e1eb021.jpeg",
+        "/assets/e7903dbeb3a4.jpeg",
+        "/assets/efc8c1a2079e.jpeg"
+      ],
+      "href": "https://www.gaoding.art/product?topic=course-dacu",
+      "sizes": [
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "模特穿搭出片种草灵感",
+      "description": "场景化穿搭还原生活画面，上身效果一目了然；",
+      "images": [
+        "/assets/a7be5f681c00.png",
+        "/assets/a5a1902e8a24.png",
+        "/assets/5b8ae8beeeff.png",
+        "/assets/2905fec14e2a.png",
+        "/assets/02eb115a431b.png",
+        "/assets/dd389324cf3f.png",
+        "/assets/52d6bc394d61.png"
+      ],
+      "href": "https://www.gaoding.art/product?topic=course-dacu",
+      "sizes": [
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        },
+        {
+          "width": 238.9296875,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "博主爆款大字封面",
+      "description": "醒目大字留住浏览用户！",
+      "images": [
+        "/assets/2ff8fa7720e5.jpeg",
+        "/assets/c4dbad4b091a.png",
+        "/assets/872dc14d150d.png",
+        "/assets/8bd5d4132f92.png",
+        "/assets/7db215967f72.png",
+        "/assets/aeced862fe40.jpeg",
+        "/assets/7c833086a31b.jpeg",
+        "/assets/f7ac196c00a5.jpeg",
+        "/assets/182b3c420871.png",
+        "/assets/414abb6c8128.jpeg",
+        "/assets/1150a0000f9c.jpeg",
+        "/assets/6cc95906fd30.jpeg",
+        "/assets/2965b7f9eae2.jpeg",
+        "/assets/0362bcc816be.jpeg",
+        "/assets/03b1900f64d1.png"
+      ],
+      "href": "https://www.gaoding.art/explore/text_notes?fid=6712508",
+      "sizes": [
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "商品场景图",
+      "description": "大牌场景复刻，春夏氛围感拿捏！",
+      "images": [
+        "/assets/96c5b27005d0.png",
+        "/assets/c49a64839ed5.jpg",
+        "/assets/0f403321bc46.png",
+        "/assets/5b1063b73ec7.jpg",
+        "/assets/baae1191f5cf.png",
+        "/assets/990c21d664d2.png",
+        "/assets/b525345ef0ec.jpg",
+        "/assets/271b96c39823.png",
+        "/assets/c8085ed6a974.jpg",
+        "/assets/638b5960cbc6.jpg",
+        "/assets/4d63901035e3.jpg",
+        "/assets/1aae2659f4eb.jpg",
+        "/assets/26bb0a0c587a.jpg",
+        "/assets/d4cc36d25f80.jpg",
+        "/assets/a0504df34ea2.png"
+      ],
+      "href": "https://www.gaoding.art/product?topic=shangpin",
+      "sizes": [
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 238.90625,
+          "height": 320
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        },
+        {
+          "width": 233.5078125,
+          "height": 319.9921875
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        },
+        {
+          "width": 240.28125,
+          "height": 319.984375
+        }
+      ]
+    },
+    {
+      "title": "全能商品精修",
+      "description": "一键质感精修，随手拍秒变高级商拍",
+      "images": [
+        "/assets/c4ef9ad424d1.png",
+        "/assets/a92f075991c0.jpg",
+        "/assets/8c6001fe9bf4.jpg",
+        "/assets/c3a659068551.png",
+        "/assets/1f22a3239183.png",
+        "/assets/53133ac11e38.jpg",
+        "/assets/fe189b40048f.jpg"
+      ],
+      "href": "/product",
+      "sizes": [
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        },
+        {
+          "width": 240,
+          "height": 319.9921875
+        }
+      ]
+    },
+    {
+      "title": "视频工作流",
+      "description": "视频创作工作流",
+      "images": [
+        "/assets/c5500503dd70.png",
+        "/assets/a013a0c42091.png",
+        "/assets/892f235f8e83.png",
+        "/assets/c0e2d81e1075.png",
+        "/assets/44deff967150.jpg",
+        "/assets/191cc7ce97ff.jpg",
+        "/assets/6a5644fd1285.jpg",
+        "/assets/996d2d28668f.jpg",
+        "/assets/76193d0b3e4b.jpg",
+        "/assets/f148ad4d7523.jpg",
+        "/assets/4635231ac2bf.jpg",
+        "/assets/858f08a68543.jpg",
+        "/assets/f8466aaa8bfb.jpg",
+        "/assets/e310b2b88dfe.jpg"
+      ],
+      "href": "/ai-undefined/video_workflow",
+      "sizes": [
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        },
+        {
+          "width": 242.765625,
+          "height": 323.9921875
+        }
+      ]
+    },
+    {
+      "title": "多图融合，电商出图新玩法",
+      "description": "多图融合，快速产出高点击电商图",
+      "images": [
+        "/assets/8b5d3e00d4cd.jpg",
+        "/assets/298e74a2ad5a.jpg",
+        "/assets/b6810c392dd1.jpg",
+        "/assets/83ad1fc5f7fd.jpg",
+        "/assets/1dc735b9420b.jpg",
+        "/assets/c5b774cb6c66.jpg",
+        "/assets/d486494d5e29.jpg"
+      ],
+      "href": "/image/fusion",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "title": "AI 电商，设计效率翻倍",
+      "description": "零基础也能做出专业级电商视觉方案",
+      "images": [
+        "/assets/b6810c392dd1.jpg",
+        "/assets/7d4c29ee7f21.jpg",
+        "/assets/11a9e5798cec.jpg",
+        "/assets/a9e557ee085a.jpg",
+        "/assets/7b3530f3725f.jpg",
+        "/assets/484b3dc60d8a.jpg",
+        "/assets/39f13bb0c654.jpg",
+        "/assets/55de450151b9.jpg",
+        "/assets/33f1599d428e.jpg",
+        "/assets/452c96cad883.jpg",
+        "/assets/ca8653026c1e.jpg",
+        "/assets/53dd919038b6.jpg",
+        "/assets/109f851576f8.jpg",
+        "/assets/b9e61215d083.jpg",
+        "/assets/1e9c29c64ed2.jpg"
+      ],
+      "href": "/image/ai-shangpin",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "title": "AI改字&海报复刻",
+      "description": "改字换图不求人，轻松还原大牌海报效果",
+      "images": [
+        "/assets/ed669804f2bb.jpg",
+        "/assets/24fe9d2d9a3d.jpg",
+        "/assets/d17b1e9fcc93.jpg",
+        "/assets/f2b4b570c241.jpg",
+        "/assets/3fc274b13e29.jpg",
+        "/assets/7a14ff8c4ffa.jpg",
+        "/assets/da94490b186b.jpg",
+        "/assets/242cdf12d41c.jpg",
+        "/assets/2159eda5d57c.jpg"
+      ],
+      "href": "/image/copy",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "title": "Banana2 同款效果，跟着做就行",
+      "description": "精选 Banana2 热门效果教程，从入门到出图",
+      "images": [
+        "/assets/915c5e3bbe8e.jpg",
+        "/assets/ad96f4c95469.jpg",
+        "/assets/15fd9ba1504f.jpg",
+        "/assets/5127e19f8976.jpg",
+        "/assets/96d34eeb8ef8.jpg",
+        "/assets/3e041f9b4169.jpg",
+        "/assets/24fe5c36a16b.jpg"
+      ],
+      "href": "/image/banana2",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "title": "AI 商品摄影，0 成本出大片",
+      "description": "告别传统拍摄，AI 一键生成多角度商品美图",
+      "images": [
+        "/assets/5fd6f5f293e8.jpg",
+        "/assets/d486494d5e29.jpg",
+        "/assets/514b0275d799.jpg",
+        "/assets/4550f7c4bc46.jpg",
+        "/assets/ca8b07e9805b.jpg",
+        "/assets/d503f38914bc.jpg",
+        "/assets/dd37803bd4bf.jpg",
+        "/assets/cfb89b85ab23.jpg",
+        "/assets/72d048928e3b.jpg"
+      ],
+      "href": "/image/photograph",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "title": "品牌形象不将就，AI 帮你精准拿捏",
+      "description": "AI 快速生成品牌 IP 形象、周边物料与延展应用",
+      "images": [
+        "/assets/1d71e3cb1836.jpg",
+        "/assets/246cde949892.jpg",
+        "/assets/d2eeeb2f5384.jpg",
+        "/assets/d2fc6e38c34d.jpg",
+        "/assets/7f3dc4e57732.jpg",
+        "/assets/235c7ff6889c.jpg",
+        "/assets/0ffd2f975267.jpg",
+        "/assets/71bc51c7221e.jpg",
+        "/assets/dcee6fb98521.jpg"
+      ],
+      "href": "/image/ipdesign",
+      "sizes": [
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        },
+        {
+          "width": 260,
+          "height": 234
+        }
+      ]
+    }
+  ],
+  "imageModels": [
+    "智能图像",
+    "全能图像 2.1",
+    "灵动图像 2.5 Fast",
+    "灵动图像 2.5 Pro",
+    "Seedream 5.0 Flash",
+    "Seedream 5.0 Pro",
+    "灵动图像 2.0",
+    "全能图像 2.0 Flash",
+    "全能图像 2.0 Pro",
+    "灵动图像 2.0 满血版",
+    "Seedream 5.0 Lite",
+    "千问 Image 3.0",
+    "千问 Image 3.0 Pro",
+    "千问 Image 2.0",
+    "千问 Image 2.0 Pro",
+    "悠船 V8.1",
+    "万相 2.7",
+    "万相 2.7 Pro",
+    "Seedream 4.5",
+    "Seedream 4.0",
+    "千问 Image"
+  ],
+  "videoModels": [
+    "Seedance 2.0 Fast",
+    "万相 3.0",
+    "万相 3.0 Prime",
+    "Seedance 2.5",
+    "Seedance 2.0",
+    "Seedance 2.0 Mini",
+    "MiniMax H3",
+    "万相 2.6",
+    "万相 2.7",
+    "Happy horse 1.1",
+    "可灵 3.0",
+    "可灵 4.0",
+    "Vidu Q3",
+    "Vidu Q3 Turbo",
+    "Pixverse V6",
+    "可灵 2.6"
+  ],
+  "skills": [
+    "4K商拍精修",
+    "全套主图直出",
+    "详情页整套生成",
+    "直播间套装生成",
+    "电商主图套图",
+    "商品精修",
+    "爆款主图复刻",
+    "商品场景图",
+    "AI 改图",
+    "AI 改字",
+    "AI 消除",
+    "AI 变清晰",
+    "图文分层",
+    "AI 抠图"
+  ],
+  "styles": [
+    {
+      "name": "3D潮玩",
+      "image": "/assets/5f54c1c5f627.jpg",
+      "category": "推荐"
+    },
+    {
+      "name": "软3D",
+      "image": "/assets/c85c7273b83c.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D毛绒",
+      "image": "/assets/1252628d270d.jpg",
+      "category": "推荐"
+    },
+    {
+      "name": "3D毛毡",
+      "image": "/assets/0389830f752a.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D卡通",
+      "image": "/assets/0842c6bb130b.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D微缩",
+      "image": "/assets/346392abab01.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D粘土",
+      "image": "/assets/42874d3c0705.jpg",
+      "category": "推荐"
+    },
+    {
+      "name": "3DCG",
+      "image": "/assets/6ba2bf527d60.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D果冻",
+      "image": "/assets/7135b47b7e4d.png",
+      "category": "推荐"
+    },
+    {
+      "name": "3D像素",
+      "image": "/assets/922e953ba117.png",
+      "category": "推荐"
+    },
+    {
+      "name": "手绘插画",
+      "image": "/assets/97beb513a0f5.jpg",
+      "category": "插画"
+    },
+    {
+      "name": "扁平插画",
+      "image": "/assets/e0170df8bab6.png",
+      "category": "插画"
+    },
+    {
+      "name": "简笔插画",
+      "image": "/assets/631f13d90715.png",
+      "category": "插画"
+    },
+    {
+      "name": "光感插画",
+      "image": "/assets/7f827b3051e6.jpg",
+      "category": "插画"
+    },
+    {
+      "name": "数码厚涂",
+      "image": "/assets/f8347cdb247e.png",
+      "category": "插画"
+    },
+    {
+      "name": "Citypop",
+      "image": "/assets/50dddc9dedcf.png",
+      "category": "插画"
+    },
+    {
+      "name": "复古绘本",
+      "image": "/assets/5479d9056460.png",
+      "category": "插画"
+    },
+    {
+      "name": "清新绘本",
+      "image": "/assets/7858a072d723.png",
+      "category": "插画"
+    },
+    {
+      "name": "像素插画",
+      "image": "/assets/ae5ea5529761.png",
+      "category": "插画"
+    },
+    {
+      "name": "水彩厚涂",
+      "image": "/assets/5239e80a1bd0.png",
+      "category": "插画"
+    },
+    {
+      "name": "白描插画",
+      "image": "/assets/fc9ea1243d7d.jpg",
+      "category": "插画"
+    },
+    {
+      "name": "淡彩",
+      "image": "/assets/f65df06eb4a1.png",
+      "category": "插画"
+    },
+    {
+      "name": "动漫插画",
+      "image": "/assets/46f7b3f6b02a.png",
+      "category": "插画"
+    },
+    {
+      "name": "涂鸦插画",
+      "image": "/assets/d76dfd5ad1a6.png",
+      "category": "插画"
+    },
+    {
+      "name": "铜版画",
+      "image": "/assets/1fc85e77e26a.png",
+      "category": "插画"
+    },
+    {
+      "name": "Riso",
+      "image": "/assets/cd4e06c388dd.png",
+      "category": "插画"
+    },
+    {
+      "name": "印象派",
+      "image": "/assets/4ea18f300ac6.png",
+      "category": "插画"
+    },
+    {
+      "name": "柔焦梦核",
+      "image": "/assets/8c612c19e6b9.png",
+      "category": "插画"
+    },
+    {
+      "name": "暗调梦核",
+      "image": "/assets/cd94e8c77e61.png",
+      "category": "插画"
+    },
+    {
+      "name": "微缩玩具",
+      "image": "/assets/97ff4d2e2fd7.png",
+      "category": "摄影"
+    },
+    {
+      "name": "极简摄影",
+      "image": "/assets/676479f4fc96.png",
+      "category": "摄影"
+    },
+    {
+      "name": "纪实摄影",
+      "image": "/assets/52f6a023aa66.png",
+      "category": "摄影"
+    },
+    {
+      "name": "写实摄影",
+      "image": "/assets/d6d4921fa80c.png",
+      "category": "摄影"
+    },
+    {
+      "name": "国潮插画",
+      "image": "/assets/db1cba4a8f4b.png",
+      "category": "中国风"
+    },
+    {
+      "name": "水墨画",
+      "image": "/assets/a5c12a7c2f4b.jpg",
+      "category": "中国风"
+    },
+    {
+      "name": "岩彩画",
+      "image": "/assets/9ee007e6f7bd.png",
+      "category": "中国风"
+    },
+    {
+      "name": "刺绣",
+      "image": "/assets/e7132dd58d62.png",
+      "category": "中国风"
+    },
+    {
+      "name": "皮影",
+      "image": "/assets/ad2e29081730.png",
+      "category": "中国风"
+    },
+    {
+      "name": "掐丝珐琅",
+      "image": "/assets/f03361c94542.jpg",
+      "category": "中国风"
+    },
+    {
+      "name": "螺钿漆画",
+      "image": "/assets/00f9682dfff5.jpg",
+      "category": "中国风"
+    },
+    {
+      "name": "传统剪纸",
+      "image": "/assets/05cb2b77c63e.jpg",
+      "category": "中国风"
+    },
+    {
+      "name": "工笔画",
+      "image": "/assets/7db4b481885b.png",
+      "category": "中国风"
+    }
+  ],
+  "modelLogos": {
+    "image:智能图像": "/assets/647f26912895.png",
+    "image:全能图像 2.1": "/assets/9fcd4b82e4bd.png",
+    "image:灵动图像 2.5 Fast": "/assets/49275f40878f.png",
+    "image:灵动图像 2.5 Pro": "/assets/49275f40878f.png",
+    "image:Seedream 5.0 Flash": "/assets/087ac7541158.png",
+    "image:Seedream 5.0 Pro": "/assets/087ac7541158.png",
+    "image:灵动图像 2.0": "/assets/49275f40878f.png",
+    "image:全能图像 2.0 Flash": "/assets/b79931185ec7.png",
+    "image:全能图像 2.0 Pro": "/assets/9fcd4b82e4bd.png",
+    "image:灵动图像 2.0 满血版": "/assets/9ba11156a3d2.png",
+    "image:Seedream 5.0 Lite": "/assets/087ac7541158.png",
+    "image:千问 Image 3.0": "/assets/529ffe5ad057.png",
+    "image:千问 Image 3.0 Pro": "/assets/529ffe5ad057.png",
+    "image:千问 Image 2.0": "/assets/529ffe5ad057.png",
+    "image:千问 Image 2.0 Pro": "/assets/529ffe5ad057.png",
+    "image:悠船 V8.1": "/assets/4aaea8033cdb.png",
+    "image:万相 2.7": "/assets/529ffe5ad057.png",
+    "image:万相 2.7 Pro": "/assets/529ffe5ad057.png",
+    "image:Seedream 4.5": "/assets/8f0ef8c6a856.png",
+    "image:Seedream 4.0": "/assets/5b512b5a540f.png",
+    "image:千问 Image": "/assets/3bd78ec1918c.png",
+    "video:Seedance 2.0 Fast": "/assets/31e01eba1b17.png",
+    "video:万相 3.0": "/assets/2fcd02f61214.png",
+    "video:万相 3.0 Prime": "/assets/2fcd02f61214.png",
+    "video:Seedance 2.5": "/assets/f0b6519100fe.png",
+    "video:Seedance 2.0": "/assets/f0b6519100fe.png",
+    "video:Seedance 2.0 Mini": "/assets/31e01eba1b17.png",
+    "video:MiniMax H3": "/assets/dfe8af6f8cfe.png",
+    "video:万相 2.6": "/assets/cc54fddae9c5.png",
+    "video:万相 2.7": "/assets/2fcd02f61214.png",
+    "video:Happy horse 1.1": "/assets/a452b9a1e4c9.png",
+    "video:可灵 3.0": "/assets/fb38a0fea5ba.png",
+    "video:可灵 4.0": "/assets/fb38a0fea5ba.png",
+    "video:Vidu Q3": "/assets/25c40a3eb523.png",
+    "video:Vidu Q3 Turbo": "/assets/25c40a3eb523.png",
+    "video:Pixverse V6": "/assets/4c83cc45f923.png",
+    "video:可灵 2.6": "/assets/769886a6b8e3.png"
+  },
+  "createModules": [
+    {
+      "title": "AI 画布",
+      "image": "/assets/c37aa10b3d0b.png"
+    },
+    {
+      "title": "AI 电商",
+      "image": "/assets/e28e1970ed4a.png"
+    },
+    {
+      "title": "视频创作",
+      "image": "/assets/9046d2472289.svg"
+    },
+    {
+      "title": "图片创作",
+      "image": "/assets/b8142a0df113.svg"
+    },
+    {
+      "title": "AI 改图",
+      "image": "/assets/31d0bb02094a.svg"
+    },
+    {
+      "title": "AI 改字",
+      "image": "/assets/9af354bf9ce6.svg"
+    },
+    {
+      "title": "AI 消除",
+      "image": "/assets/d2e8069ffac0.svg"
+    },
+    {
+      "title": "AI 变清晰",
+      "image": "/assets/206a133ada1b.svg"
+    },
+    {
+      "title": "图文分层",
+      "image": "/assets/e9137a1f536d.svg"
+    },
+    {
+      "title": "AI 抠图",
+      "image": "/assets/19eddb6ef8f9.svg"
+    }
+  ],
+  "modelDescriptions": {
+    "image:智能图像": "高画质｜40+风格",
+    "image:全能图像 2.1": "中文清晰度和错字问题大幅改善",
+    "image:灵动图像 2.5 Fast": "精细控制｜极速出图",
+    "image:灵动图像 2.5 Pro": "精细控制｜极佳画质",
+    "image:Seedream 5.0 Flash": "即梦5.0 Flash",
+    "image:Seedream 5.0 Pro": "即梦5.0 Pro",
+    "image:灵动图像 2.0": "极致可控的编辑模型丨高质量",
+    "image:全能图像 2.0 Flash": "超强长文本理解",
+    "image:全能图像 2.0 Pro": "多角色细节控制",
+    "image:灵动图像 2.0 满血版": "极致可控的编辑模型丨满血性能",
+    "image:Seedream 5.0 Lite": "即梦5.0 lite",
+    "image:千问 Image 3.0": "超长文本渲染",
+    "image:千问 Image 3.0 Pro": "图文/图表/PPT直出",
+    "image:千问 Image 2.0": "超长文本渲染",
+    "image:千问 Image 2.0 Pro": "图文/图表/PPT直出",
+    "image:悠船 V8.1": "极致美学创意",
+    "image:万相 2.7": "印刷级文字渲染",
+    "image:万相 2.7 Pro": "精细人物与色彩控制",
+    "image:Seedream 4.5": "即梦4.5",
+    "image:Seedream 4.0": "即梦4.0",
+    "image:千问 Image": "优质中文排版",
+    "video:Seedance 2.0 Fast": "极速全能模型丨支持真人人脸 · 5-15s",
+    "video:万相 3.0": "全能视频模型｜平价通道 · 5-15s",
+    "video:万相 3.0 Prime": "全能视频模型｜极速生成 · 5-15s",
+    "video:Seedance 2.5": "最强全能模型丨超长生成 · 5-30s",
+    "video:Seedance 2.0": "全能视频模型丨支持真人人脸 · 4-15s",
+    "video:Seedance 2.0 Mini": "平价全能模型丨支持真人人脸 · 5-15s",
+    "video:MiniMax H3": "Minimax最新模型 · 4-15s",
+    "video:万相 2.6": "多角色互动丨连贯的叙事视频 · 2-15s",
+    "video:万相 2.7": "阿里全能模型丨超强控制能力 · 5-15s",
+    "video:Happy horse 1.1": "主体动作控制流畅丨极速模型 · 3-15s",
+    "video:可灵 3.0": "智能分镜视频丨转场流畅 · 3-15s",
+    "video:可灵 4.0": "多图视频参考丨运镜更稳 · 3-30s丨有声",
+    "video:Vidu Q3": "专业动画制作丨画风控制稳定 · 1-16s",
+    "video:Vidu Q3 Turbo": "专业动画制作丨极速模型 · 1-16s",
+    "video:Pixverse V6": "极具创造力丨擅长特效制作 · 1-15s",
+    "video:可灵 2.6": "强化物理动作理解丨逼真光线变化 · 5-15s"
+  },
+  "videoLimits": {
+    "Seedance 2.0 Fast": {
+      "min": 5,
+      "max": 15
+    },
+    "万相 3.0": {
+      "min": 5,
+      "max": 15
+    },
+    "万相 3.0 Prime": {
+      "min": 5,
+      "max": 15
+    },
+    "Seedance 2.5": {
+      "min": 5,
+      "max": 30
+    },
+    "Seedance 2.0": {
+      "min": 4,
+      "max": 15
+    },
+    "Seedance 2.0 Mini": {
+      "min": 5,
+      "max": 15
+    },
+    "MiniMax H3": {
+      "min": 4,
+      "max": 15
+    },
+    "万相 2.6": {
+      "min": 2,
+      "max": 15
+    },
+    "万相 2.7": {
+      "min": 5,
+      "max": 15
+    },
+    "Happy horse 1.1": {
+      "min": 3,
+      "max": 15
+    },
+    "可灵 3.0": {
+      "min": 3,
+      "max": 15
+    },
+    "可灵 4.0": {
+      "min": 3,
+      "max": 30
+    },
+    "Vidu Q3": {
+      "min": 1,
+      "max": 16
+    },
+    "Vidu Q3 Turbo": {
+      "min": 1,
+      "max": 16
+    },
+    "Pixverse V6": {
+      "min": 1,
+      "max": 15
+    },
+    "可灵 2.6": {
+      "min": 5,
+      "max": 15
+    }
+  },
+  "modelSettings": {
+    "image:智能图像": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": true,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:全能图像 2.1": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:灵动图像 2.5 Fast": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:灵动图像 2.5 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:Seedream 5.0 Flash": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:Seedream 5.0 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:灵动图像 2.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:全能图像 2.0 Flash": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "1K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:全能图像 2.0 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:灵动图像 2.0 满血版": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:Seedream 5.0 Lite": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "2K",
+        "3K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:千问 Image 3.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:千问 Image 3.0 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "defaultResolution": "1K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:千问 Image 2.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:千问 Image 2.0 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:悠船 V8.1": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:万相 2.7": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:万相 2.7 Pro": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:Seedream 4.5": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:Seedream 4.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "2K",
+        "4K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "image:千问 Image": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [],
+      "defaultResolution": "",
+      "minDuration": 1,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:Seedance 2.0 Fast": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P"
+      ],
+      "defaultResolution": "480P",
+      "minDuration": 4,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:万相 3.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 2,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能模式"
+      }
+    },
+    "video:万相 3.0 Prime": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 2,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能模式"
+      }
+    },
+    "video:Seedance 2.5": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 4,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:Seedance 2.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P",
+        "1080P",
+        "4K"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 4,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:Seedance 2.0 Mini": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "480P",
+        "720P"
+      ],
+      "defaultResolution": "480P",
+      "minDuration": 4,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:MiniMax H3": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": [
+        "720P",
+        "2K"
+      ],
+      "defaultResolution": "2K",
+      "minDuration": 4,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:万相 2.6": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 2,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:万相 2.7": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 2,
+      "maxDuration": 10,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": true,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能模式"
+      }
+    },
+    "video:Happy horse 1.1": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 3,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": true,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": false,
+      "referenceValues": {
+        "首尾帧": "首尾帧",
+        "全能参考": "全能参考"
+      }
+    },
+    "video:可灵 3.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 3,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:可灵 4.0": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 3,
+      "maxDuration": 30,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": true,
+      "videoRefs": true,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:Vidu Q3": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9",
+        "3:4",
+        "4:3"
+      ],
+      "resolutions": [
+        "540P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 1,
+      "maxDuration": 16,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:Vidu Q3 Turbo": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9",
+        "3:4",
+        "4:3"
+      ],
+      "resolutions": [
+        "540P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 1,
+      "maxDuration": 16,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:Pixverse V6": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9",
+        "3:4",
+        "4:3"
+      ],
+      "resolutions": [
+        "360P",
+        "540P",
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 1,
+      "maxDuration": 15,
+      "durationOptions": [],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": true,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    },
+    "video:可灵 2.6": {
+      "ratios": [
+        "智能比例",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "resolutions": [
+        "720P",
+        "1080P"
+      ],
+      "defaultResolution": "720P",
+      "minDuration": 5,
+      "maxDuration": 10,
+      "durationOptions": [
+        5,
+        10
+      ],
+      "defaultDuration": 5,
+      "hasReference": false,
+      "hasStyle": false,
+      "hasAudio": false,
+      "imageRefs": false,
+      "videoRefs": false,
+      "audioRefs": false,
+      "referenceValues": {}
+    }
+  }
+}

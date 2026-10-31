@@ -1,8 +1,11 @@
 import Link from "next/link";
+import GaodingSearch from "@/components/GaodingSearch";
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-6">
+      <GaodingSearch />
+
       <header>
         <h1 className="text-2xl font-bold">选择功能开始</h1>
         <p className="mt-1 text-gray-500">

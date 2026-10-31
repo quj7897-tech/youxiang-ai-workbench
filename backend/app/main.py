@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .db import init_db
-from .routers import aplus, asset_groups, clarify, history, jobs, remix, setjobs, video
+from .routers import aplus, asset_groups, clarify, gaoding, history, jobs, remix, setjobs, video
 from oioi_canvas import server as oioi_server
 
 
@@ -44,6 +44,7 @@ app.include_router(aplus.router)
 app.include_router(video.router)
 app.include_router(history.router)
 app.include_router(asset_groups.router)
+app.include_router(gaoding.router)
 
 
 @app.get("/api/templates")

@@ -1,0 +1,17 @@
+[
+  {
+    "code": "SKU-1001",
+    "name": "示例产品·通勤双肩包",
+    "image": "/products/SKU-1001.png"
+  },
+  {
+    "code": "SKU-1002",
+    "name": "示例产品·不锈钢保温杯",
+    "image": "/products/SKU-1002.png"
+  },
+  {
+    "code": "SKU-1003",
+    "name": "示例产品·无线蓝牙耳机",
+    "image": "/products/SKU-1003.png"
+  }
+]
