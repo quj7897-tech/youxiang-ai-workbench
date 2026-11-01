@@ -340,6 +340,7 @@ export default function GaodingSearch() {
           {MODES.map((m) => (
             <button
               key={m.id}
+              hidden={m.id === "agent"}
               onClick={() => {
                 setMode(m.id);
                 setModel(m.id === "agent" ? "Agent" : m.id === "image" ? "智能图像" : "Seedance 2.0 Fast");

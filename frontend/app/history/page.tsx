@@ -94,7 +94,7 @@ export default function HistoryPage() {
         <div>
           <h1 className="text-2xl font-bold">生成历史</h1>
           <p className="mt-1 text-gray-500">
-            工作台与 Oioi 画布的统一生成记录（点击有结果的记录查看生图结果）
+            工作台与 AI 画布的统一生成记录（点击有结果的记录查看生图结果）
           </p>
         </div>
         <button

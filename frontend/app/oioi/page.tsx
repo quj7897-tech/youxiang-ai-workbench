@@ -42,7 +42,7 @@ export default function OioiPage() {
         </Link>
         <span className="text-gray-300">|</span>
         <span className="text-sm font-semibold text-gray-900">
-          Oioi 画布编辑
+          AI 画布
         </span>
         <div className="flex-1" />
         {oioiUrl && (
@@ -59,7 +59,7 @@ export default function OioiPage() {
       {oioiUrl ? (
         <iframe
           src={oioiUrl}
-          title="Oioi 画布编辑"
+          title="AI 画布"
           className="w-full flex-1 border-0"
           allow="clipboard-read; clipboard-write; fullscreen"
         />

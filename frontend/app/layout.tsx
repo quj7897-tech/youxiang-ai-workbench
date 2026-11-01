@@ -40,7 +40,7 @@ export default function RootLayout({
                 爆款视频
               </Link>
               <Link href="/oioi" className="hover:text-blue-600">
-                Oioi 画布
+                AI 画布
               </Link>
               <Link href="/history" className="hover:text-blue-600">
                 生成历史
