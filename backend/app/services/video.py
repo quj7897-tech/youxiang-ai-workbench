@@ -15,10 +15,11 @@ from .. import config
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 
-# 4 平台爆款视频风格（参考套图已定的平台视觉）
+# 爆款视频的平台风格
 VIDEO_PLATFORM_STYLES = {
     "amazon": "亚马逊主图视频：极简专业冷色，产品静态展示 + 平滑运镜",
     "taobao": "淘宝爆款视频：高饱和、快节奏、促销大字报风格",
+    "ozon": "OZON 商品视频，实景展示、产品细节特写、自然光",
     "aliexpress": "速卖通视频：明快促销、价格标签、多语言",
     "walmart": "沃尔玛视频：稳重零售、专业可信、生活场景",
 }

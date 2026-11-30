@@ -13,3 +13,19 @@ data/
 # 前端构建/类型缓存
 *.tsbuildinfo
 next-env.d.ts
+
+# Local model runtime, outputs and credentials
+.sam2-runtime/
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+服务配置/
+服务日志/

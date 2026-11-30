@@ -1,0 +1,49 @@
+.yx-style-entry { margin-top: 16px; padding: 15px; border: 1px solid #dedfe7; border-radius: 14px; color: #272735; }
+.yx-style-entryHead, .yx-style-header, .yx-style-reference, .yx-style-footer, .yx-style-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.yx-style-entryHead strong, .yx-style-reference strong { font-weight: 600; font-size: 14px; }
+.yx-style-entryHead p, .yx-style-reference p, .yx-style-summary, .yx-style-footer span { color: #585967; font-size: 13px; line-height: 1.6; }
+.yx-style-entryHead p, .yx-style-reference p { margin: 3px 0 0; overflow-wrap: anywhere; }
+.yx-style-actions { flex-wrap: wrap; justify-content: flex-end; }
+.yx-style-outline, .yx-style-primary, .yx-style-link, .yx-style-tabs button, .yx-style-filters button { cursor: pointer; font-size: 13px; }
+.yx-style-outline, .yx-style-primary { white-space: nowrap; border-radius: 10px; padding: 8px 14px; font-weight: 550; }
+.yx-style-outline { background: white; border: 1px solid #cdced9; color: #353446; }
+.yx-style-outline:hover, .yx-style-filters button:hover { border-color: #9087b5; }
+.yx-style-link { background: none; border: 0; color: #5d4d87; }
+.yx-style-entry button:disabled { opacity: .5; cursor: default; }
+.yx-style-entry button:focus-visible { outline: 3px solid #967acc; outline-offset: 2px; }
+.yx-style-dialog { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; border-radius: 18px; width: min(880px, 94vw); max-width: 94vw; max-height: 90dvh; overflow: hidden; color: #272735; background: white; box-shadow: 0 20px 80px #29223840; }
+.yx-style-dialog[open] { display: flex; flex-direction: column; }
+.yx-style-dialog::backdrop { background: #1b172a70; }
+.yx-style-header, .yx-style-footer { flex: 0 0 auto; padding: 14px 22px; }
+.yx-style-header { border-bottom: 1px solid #e8e7ec; }
+.yx-style-header h2 { margin: 0; font-size: 21px; font-weight: 650; }
+.yx-style-body { overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px; }
+.yx-style-reference { padding: 12px; border-radius: 12px; background: #f6f5f9; }
+.yx-style-tabs, .yx-style-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.yx-style-tabs { margin-top: 16px; border-bottom: 1px solid #e7e5eb; }
+.yx-style-tabs button { padding: 9px 12px; border: 0; border-bottom: 2px solid transparent; font-weight: 550; }
+.yx-style-tabs button[aria-pressed=true] { color: #594187; border-color: #7654a9; }
+.yx-style-filters { margin-top: 12px; }
+.yx-style-filters button { padding: 4px 9px; border-radius: 20px; border: 1px solid #dedde4; }
+.yx-style-filters button[aria-pressed=true] { background: #f0ebf8; border-color: #c7b9db; }
+.yx-style-summary { margin: 10px 0; }
+.yx-style-error { color: #ae3244; font-size: 13px; margin-top: 10px; }
+.yx-style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px,100%),1fr)); gap: 12px; }
+.yx-style-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; overflow: hidden; border: 1px solid #dcdae4; border-radius: 12px; background: white; cursor: pointer; text-align: left; }
+.yx-style-card[aria-pressed=true] { border-color: #7551ad; box-shadow: 0 0 0 2px #7551ad; }
+.yx-style-card img { width: 100%; display: block; object-fit: contain; background: #f7f7f9; }
+.yx-style-selling { height: 170px; }
+.yx-style-banner { height: 105px; }
+.yx-style-cardCaption { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; }
+.yx-style-cardCaption strong { font-weight: 550; font-size: 14px; }
+.yx-style-cardCaption span { font-size: 12px; color: #646172; }
+.yx-style-footer { border-top: 1px solid #e8e7ec; }
+.yx-style-primary { border: 0; background: #65459a; color: white; }
+@media (max-width: 580px) {
+  .yx-style-entryHead, .yx-style-reference { flex-wrap: wrap; }
+  .yx-style-header, .yx-style-footer, .yx-style-body { padding: 12px; }
+  .yx-style-actions { justify-content: flex-start; }
+  .yx-style-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .yx-style-selling { height: 135px; }
+  .yx-style-banner { height: 75px; }
+}

@@ -28,6 +28,9 @@ def _migrate():
         cols = [r[1] for r in conn.execute(text("PRAGMA table_info(remix_jobs)")).fetchall()]
         if "product_info" not in cols:
             conn.execute(text("ALTER TABLE remix_jobs ADD COLUMN product_info JSON"))
+        aplus_cols = {row[1] for row in conn.execute(text("PRAGMA table_info(aplus_images)"))}
+        if "frame_options" not in aplus_cols:
+            conn.execute(text("ALTER TABLE aplus_images ADD COLUMN frame_options JSON"))
 
 
 def get_db():

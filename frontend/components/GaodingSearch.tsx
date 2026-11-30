@@ -336,7 +336,7 @@ export default function GaodingSearch() {
 
       {/* 创作输入区（搜索框下方的 composer） */}
       <div className="mt-4 border-t border-gray-100 pt-4">
-        <div className="mb-3 flex gap-2">
+        <div className="hidden">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -352,7 +352,7 @@ export default function GaodingSearch() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="hidden">
           <select
             value={model}
             onChange={(e) => setModel(e.target.value)}

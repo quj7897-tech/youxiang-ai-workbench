@@ -1,0 +1,127 @@
+/* Shared visual skin only. Feature page markup, handlers and data are untouched. */
+.workspace-nav-icon { display: none; }
+body:not(:has(.studio-home)) { background: #fcfbfe; color: #181626; }
+body:not(:has(.studio-home)) .workspace-nav {
+  position: fixed; inset: 0 auto 0 0; width: 236px; z-index: 20;
+  border: 0; border-right: 1px solid #eeebf5; background: #f7f7fc; overflow-y: auto;
+}
+body:not(:has(.studio-home)) .workspace-nav > div {
+  flex-direction: column; align-items: stretch; gap: 34px; padding: 28px 18px;
+}
+body:not(:has(.studio-home)) .workspace-brand {
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-size: 16px; letter-spacing: -.5px; color: #29223d;
+}
+body:not(:has(.studio-home)) .workspace-brand::before {
+  content: ''; width: 40px; height: 40px; flex-shrink: 0; border-radius: 13px;
+  background: url('/brand/youxiang-wordmark.svg') center / 82% auto no-repeat,
+    linear-gradient(145deg, #7022ff, #ae79ff);
+  box-shadow: 0 5px 16px #8247ff1c;
+}
+body:not(:has(.studio-home)) .workspace-links { flex-direction: column; gap: 7px; }
+body:not(:has(.studio-home)) .workspace-links > a {
+  display: flex; align-items: center; gap: 12px; white-space: nowrap; flex-shrink: 0;
+  padding: 11px 12px; border: 1px solid transparent; border-radius: 15px; color: #686275;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+body:not(:has(.studio-home)) .workspace-links > a:hover {
+  color: #7824ed; background: #fff; border-color: #eee7fa;
+}
+body:not(:has(.studio-home)) .workspace-nav-icon {
+  display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0;
+  background: #eeE8fa; color: #8b5acc; border-radius: 10px;
+}
+.workspace-nav-icon svg { width: 19px; height: 19px; }
+body:not(:has(.studio-home)) .workspace-main {
+  width: calc(100% - 236px); max-width: none; margin: 0 0 0 236px;
+  padding: 45px clamp(24px, 4vw, 64px) 64px;
+}
+.workspace-main > .flex.flex-col.gap-6 {
+  max-width: 1080px; margin: 0 auto; gap: 28px;
+  --workspace-accent: #7928ed;
+  --workspace-border: #e9e4f1;
+}
+.workspace-main > .flex.flex-col.gap-6 > header { padding: 4px 0 5px; gap: 18px; }
+.workspace-main > .flex.flex-col.gap-6 header h1 {
+  color: #1c172a; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.4;
+  font-weight: 750; letter-spacing: -1px;
+}
+.workspace-main > .flex.flex-col.gap-6 header h1::before {
+  content: ''; display: block; width: 32px; height: 4px; margin-bottom: 17px;
+  border-radius: 4px; background: linear-gradient(90deg, #7928ed, #bd8fff);
+}
+.workspace-main > .flex.flex-col.gap-6 header p { color: #8b8499; font-size: 14px; line-height: 1.8; margin-top: 9px; }
+.workspace-main > .flex.flex-col.gap-6 .rounded-2xl.border {
+  border-color: var(--workspace-border); background: #fff; border-radius: 24px;
+  box-shadow: 0 5px 30px #34214f04;
+}
+.workspace-main > .flex.flex-col.gap-6 .rounded-2xl.border.p-6 { padding: 28px; }
+.workspace-main > .flex.flex-col.gap-6 button.border-dashed {
+  border-color: #dcd2ed; border-width: 1.5px; border-radius: 22px;
+  background: linear-gradient(135deg, #fff, #fbf9ff); color: #82778f;
+  min-height: 185px; padding: 26px 20px; line-height: 1.8;
+  transition: border-color .15s, box-shadow .15s;
+}
+.workspace-main > .flex.flex-col.gap-6 > button.border-dashed { min-height: 260px; }
+.workspace-main > .flex.flex-col.gap-6 button.border-dashed::before {
+  content: ''; display: block; width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23875ad0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3m-4 4 4-4 4 4M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5'/%3E%3C/svg%3E") center no-repeat #f0e8fc;
+}
+.workspace-main > .flex.flex-col.gap-6 button.border-dashed:hover:not(:disabled) {
+  border-color: #aa7ee7; color: #7928ed; box-shadow: 0 5px 28px #7928ed09;
+}
+.workspace-main > .flex.flex-col.gap-6 :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  min-width: 0; max-width: 100%; border-color: #e3ddec; border-radius: 12px;
+  background-color: #fdfcfe; color: #40364f; padding: 11px 13px;
+}
+.workspace-main > .flex.flex-col.gap-6 :is(input, textarea)::placeholder { color: #aaa1b6; }
+.workspace-main > .flex.flex-col.gap-6 input::file-selector-button {
+  border: 0; border-radius: 8px; padding: 6px 11px; margin-right: 10px;
+  background: #f0e8fc; color: #8051bf; font: inherit; cursor: pointer;
+}
+.workspace-main > .flex.flex-col.gap-6 label { gap: 8px; }
+.workspace-main > .flex.flex-col.gap-6 :is(button, a).bg-blue-600 {
+  background: #7928ed; color: #fff; border-radius: 50px; box-shadow: 0 4px 14px #7928ed15;
+}
+.workspace-main > .flex.flex-col.gap-6 :is(button, a).bg-blue-600:hover:not(:disabled) { background: #6920d3; }
+.workspace-main > .flex.flex-col.gap-6 button.bg-blue-600.w-full { padding-top: 13px; padding-bottom: 13px; }
+.workspace-main > .flex.flex-col.gap-6 :is(.bg-blue-50, .bg-blue-100) { background-color: #f1e9fd; }
+.workspace-main > .flex.flex-col.gap-6 :is(.text-blue-600, .text-blue-700) { color: #7d3dc7; }
+.workspace-main > .flex.flex-col.gap-6 :is(.border-blue-300, .border-blue-500) { border-color: #b78be9; }
+.workspace-main > .flex.flex-col.gap-6 button.border:not(.border-dashed):not(.bg-blue-50):not(.bg-blue-600) {
+  border-color: #e7e1ef; background-color: #fff;
+}
+.workspace-main > .flex.flex-col.gap-6 button.border:hover:not(:disabled):not(.border-dashed):not(.bg-blue-600) { border-color: #bc95e9; }
+.workspace-main > .flex.flex-col.gap-6 .bg-gray-50 { background-color: #f7f5fa; }
+.workspace-main > .flex.flex-col.gap-6 .text-gray-500 { color: #898294; }
+.workspace-main > .flex.flex-col.gap-6 :is(.text-gray-600, .text-gray-700) { color: #6e637d; }
+.workspace-main > .flex.flex-col.gap-6 .fixed > .bg-white { border: 1px solid #e9e4f1; border-radius: 24px; box-shadow: 0 24px 80px #28123926; }
+.workspace-main > .flex.flex-col.gap-6 :is(button, a, input, textarea, select):focus-visible,
+.workspace-nav a:focus-visible { outline: 3px solid #bba0f8; outline-offset: 3px; }
+@media (max-width: 980px) {
+  body:not(:has(.studio-home)) .workspace-nav { position: static; width: 100%; overflow: visible; border-right: 0; border-bottom: 1px solid #eeebf5; }
+  body:not(:has(.studio-home)) .workspace-nav > div { padding: 18px 24px 14px; gap: 18px; max-width: none; }
+  body:not(:has(.studio-home)) .workspace-links { flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  body:not(:has(.studio-home)) .workspace-links > a { padding: 8px 11px; gap: 7px; font-size: 13px; }
+  body:not(:has(.studio-home)) .workspace-nav-icon { width: 25px; height: 25px; border-radius: 8px; }
+  .workspace-nav-icon svg { width: 16px; height: 16px; }
+  body:not(:has(.studio-home)) .workspace-main { margin: 0; width: 100%; padding: 30px 24px 48px; }
+}
+@media (max-width: 600px) {
+  body:not(:has(.studio-home)) .workspace-nav > div { padding: 16px 18px 9px; gap: 12px; }
+  body:not(:has(.studio-home)) .workspace-main { padding: 26px 18px 40px; }
+  .workspace-main > .flex.flex-col.gap-6 { gap: 22px; }
+  .workspace-main > .flex.flex-col.gap-6 > header { flex-wrap: wrap; }
+  .workspace-main > .flex.flex-col.gap-6 header p { font-size: 13px; }
+  .workspace-main > .flex.flex-col.gap-6 .rounded-2xl.border.p-6 { padding: 20px; border-radius: 20px; }
+  .workspace-main > .flex.flex-col.gap-6 > button.border-dashed { min-height: 230px; font-size: 13px; }
+  .workspace-main > .flex.flex-col.gap-6 .fixed { padding: 14px; }
+  .workspace-main > .flex.flex-col.gap-6 .fixed > .bg-white { padding: 18px; border-radius: 20px; }
+  .workspace-main > .flex.flex-col.gap-6 .fixed > .bg-white > .flex { flex-wrap: wrap; }
+  .workspace-main > .flex.flex-col.gap-6 .fixed > .bg-white > .flex > .flex { flex-wrap: wrap; }
+  .workspace-main > .flex.flex-col.gap-6 input[type='file'] { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(.studio-home)) .workspace-links > a,
+  .workspace-main > .flex.flex-col.gap-6 button.border-dashed { transition: none; }
+}

@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api, type SetJob, type Template } from "@/lib/api";
+
+import ModuleProductSources, { type ProductSources } from "@/components/ModuleProductSources";
+import StyleTemplatePicker from "@/components/bestsellers/StyleTemplatePicker";
 
 const FINAL_STATUS = ["COMPLETED", "FAILED"];
 
@@ -13,8 +16,9 @@ export default function SetsPage() {
   const [error, setError] = useState<string | null>(null);
   const [productName, setProductName] = useState("");
   const [sellingPoints, setSellingPoints] = useState("");
-  const [fileName, setFileName] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [sources, setSources] = useState<ProductSources>({ file: null, sku: null });
+  const [skuPending, setSkuPending] = useState(false);
+  const [styleTemplateId, setStyleTemplateId] = useState<string | null>(null);
 
   useEffect(() => {
     api
@@ -41,17 +45,20 @@ export default function SetsPage() {
   }, []);
 
   const submit = useCallback(async () => {
-    const f = fileRef.current?.files?.[0];
-    if (!f) {
-      setError("请先选择产品图");
+    if (busy || skuPending) return;
+    if (!sources.file && !sources.sku) {
+      setError("请输入有效的 SKU 编号，或上传本地产品图");
       return;
     }
     setError(null);
     setJob(null);
     setBusy(true);
     try {
-      const created = await api.createSetJob(f, productName, sellingPoints, templateId);
-      setJob({ ...created, selling_points: [] } as SetJob);
+      const created = await api.createSetJob(sources.file, productName, sellingPoints, templateId, {
+        skuNumber: sources.sku?.number,
+        styleTemplateId,
+      });
+      setJob(created);
       await poll(created.id);
     } catch (e) {
       const msg =
@@ -62,11 +69,7 @@ export default function SetsPage() {
     } finally {
       setBusy(false);
     }
-  }, [productName, sellingPoints, templateId, poll]);
-
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFileName(e.target.files?.[0]?.name ?? null);
-  };
+  }, [busy, skuPending, sources, productName, sellingPoints, templateId, styleTemplateId, poll]);
 
   const doneCount = job?.images.filter((i) => i.status === "COMPLETED").length ?? 0;
   const total = job?.images.length ?? 0;
@@ -75,10 +78,12 @@ export default function SetsPage() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-2xl font-bold">主图套图</h1>
-        <p className="mt-1 text-gray-500">上传产品图，按模板一次生成整套主图</p>
+        <p className="mt-1 text-gray-500">选择商品素材和风格，按平台模板生成整套主图</p>
       </header>
 
       <div className="rounded-2xl border border-gray-200 p-6">
+        <ModuleProductSources value={sources} onChange={setSources} disabled={busy}
+          onPendingChange={setSkuPending} />
         <div className="mb-2 text-sm text-gray-700">选择平台模板</div>
         <div className="mb-4 flex flex-wrap gap-2">
           {templates.map((t) => (
@@ -120,23 +125,12 @@ export default function SetsPage() {
           </label>
         </div>
 
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          className="hidden"
-          onChange={onFileChange}
-        />
-        <button
-          onClick={() => fileRef.current?.click()}
-          className="mt-4 w-full rounded-2xl border-2 border-dashed border-gray-300 px-6 py-8 text-center text-gray-600 hover:border-blue-400 hover:text-blue-600"
-        >
-          {fileName ? `已选：${fileName}` : "点击选择产品图（jpg / png / webp，≤20MB）"}
-        </button>
+        <StyleTemplatePicker module="sets" value={styleTemplateId}
+          onChange={setStyleTemplateId} disabled={busy} />
 
         <button
           onClick={submit}
-          disabled={busy}
+          disabled={busy || skuPending}
           className="mt-4 w-full rounded-full bg-blue-600 py-2.5 text-white hover:bg-blue-700 disabled:opacity-50"
         >
           {busy ? `生成中 ${doneCount}/${total}…` : "开始生成套图"}

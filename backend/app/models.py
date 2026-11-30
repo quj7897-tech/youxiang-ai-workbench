@@ -148,6 +148,7 @@ class AplusImage(Base):
     )
     order: Mapped[int] = mapped_column(Integer, default=0)
     module_type: Mapped[str] = mapped_column(String(20), default="module")
+    frame_options: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     name: Mapped[str] = mapped_column(String(255), default="")
     prompt: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(20), default="PENDING")
@@ -208,3 +209,13 @@ class AssetGroupImage(Base):
     order: Mapped[int] = mapped_column(Integer, default=0)
     filename: Mapped[str] = mapped_column(String(255), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
+
+
+class ProductGenerationInput(Base):
+    """The immutable product and style references used by a set or A+ job."""
+
+    __tablename__ = "product_generation_inputs"
+
+    job_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    selection: Mapped[dict] = mapped_column(JSON)
+    reference_paths: Mapped[list] = mapped_column(JSON)

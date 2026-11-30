@@ -1,0 +1,37 @@
+.ap-canvas-dialog{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:#f7f6fa;color:#23212c;border:0;padding:0;overflow:auto}
+.ap-canvas-dialog::backdrop{background:#29243599}
+.ap-canvas-top{display:flex;align-items:center;gap:22px;min-height:77px;padding:12px clamp(16px,3.4vw,52px);background:#fff;border-bottom:1px solid #e5e2e9}
+.ap-canvas-top small{font-size:12px;color:#666174}.ap-canvas-top h2{font-size:21px;font-weight:650;line-height:1.45}
+.ap-tabs{display:flex;gap:4px;align-items:center}.ap-tabs button,.ap-canvas-close{padding:7px 13px;border-radius:8px;border:1px solid #dcd9e3;background:white;font-size:14px;cursor:pointer}
+.ap-tabs button[aria-pressed=true]{color:#6626a2;background:#f1e8fb;border-color:#ceb1ea}
+.ap-canvas-close{margin-left:auto}.ap-canvas-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,287px);gap:20px;padding:clamp(12px,3vw,38px);align-items:start}
+.ap-canvas-stage,.ap-canvas-settings{padding:16px;background:white;border:1px solid #e1deea;border-radius:14px}
+.ap-canvas-stage canvas{width:auto;max-width:100%;max-height:min(73vh,820px);margin:auto;display:block;touch-action:none;border:1px solid #edeaed;cursor:grab}.ap-canvas-stage canvas:active{cursor:grabbing}
+.ap-canvas-stage p,.ap-canvas-settings p{font-size:13px;color:#665e70;margin:10px 0 0}
+.ap-canvas-settings h3{font-size:16px;font-weight:650;margin:0 0 10px}.ap-canvas-settings label{display:block;font-size:13px;margin-top:14px;color:#494456}.ap-canvas-settings output{float:right;color:#71529a}
+.ap-canvas-settings input,.ap-canvas-settings select{display:block;width:100%;margin-top:5px;accent-color:#7a36bd}.ap-canvas-settings input:not([type=range]),.ap-canvas-settings select{padding:7px;border:1px solid #d9d4e3;border-radius:6px;background:white}
+.ap-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ap-primary{background:#7130ac;color:white;border-radius:8px;padding:10px 14px;width:100%;margin-top:22px;cursor:pointer;font-size:14px;font-weight:600}.ap-primary:disabled{opacity:.48}
+.ap-scene-iframe{width:100%;height:calc(100dvh - 77px);display:block;border:0}
+@media(max-width:700px){.ap-canvas-top{gap:7px;flex-wrap:wrap;padding:10px 12px}.ap-canvas-body{grid-template-columns:1fr;gap:12px}.ap-canvas-stage canvas{max-height:55dvh}.ap-canvas-top .ap-tabs button,.ap-canvas-close{font-size:12px;padding:6px 8px}.ap-canvas-settings{max-width:100%}}
+.ap-canvas-refs{position:relative;font-size:13px}.ap-canvas-refs summary{cursor:pointer;padding:6px;color:#5c327e}.ap-canvas-refs>div{position:absolute;z-index:5;top:100%;left:0;width:min(280px,87vw);background:#fff;border:1px solid #ded9e5;padding:12px;border-radius:9px;box-shadow:0 8px 24px #2516331f}.ap-canvas-refs figure+figure{margin-top:10px}.ap-canvas-refs img{width:100%;height:100px;object-fit:contain;background:#f6f5f6}.ap-canvas-refs figcaption{padding-top:4px;color:#615c69}
+@media(max-width:700px){.ap-canvas-refs>div{position:fixed;top:78px;left:10px}}
+.ap-stage-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ap-stage-toolbar strong{font-size:15px}.ap-stage-toolbar button,.ap-text-control{border:1px solid #ddd7e4;border-radius:7px;background:white;color:#593c72;padding:5px 10px;cursor:pointer;font-size:13px}
+.ap-stage-toolbar button:disabled{opacity:.45;cursor:default}.ap-layer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ap-layer-tabs button{padding:6px 3px;border:1px solid #dcd9e3;border-radius:7px;font-size:13px;cursor:pointer;background:white}
+.ap-layer-tabs button[aria-pressed=true]{border-color:#b59bcf;color:#682d9b;background:#f3ebfb}
+.ap-canvas-settings textarea{display:block;width:100%;min-height:42px;resize:vertical;margin-top:5px;border:1px solid #d9d4e3;border-radius:6px;padding:7px;font:inherit}
+.ap-canvas-settings .ap-check{display:flex;align-items:center;gap:7px}.ap-canvas-settings .ap-check input{width:16px;height:16px;margin:0}
+.ap-text-control{margin-top:8px}.ap-canvas-refs>div{max-height:61vh;overflow:auto}.ap-canvas-refs figcaption span{display:block;color:#6b6372}.ap-canvas-refs p{margin:0 0 10px;white-space:pre-wrap}
+@media(min-width:900px){.ap-canvas-stage{position:sticky;top:9px}}
+
+.ap-scene-status{display:flex;align-items:center;gap:12px;padding:10px clamp(16px,3.4vw,52px);background:#f3eef8;color:#593a74;font-size:14px}.ap-scene-status button{border:1px solid #d9c8e8;border-radius:6px;background:white;padding:4px 10px;color:inherit;cursor:pointer}
+.ap-board-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ap-board-tools button{border:1px solid #d9d2e2;border-radius:6px;background:white;color:#593c72;padding:6px 9px;font-size:13px;cursor:pointer}.ap-board-tools button[aria-pressed=true]{border-color:#a584bd;background:#f1e9f8}.ap-board-tools button:disabled{opacity:.5}
+.ap-reference-type{position:relative;z-index:8;font-size:13px;color:#533b6b}.ap-reference-type summary{cursor:pointer;white-space:nowrap;padding:7px 9px;border:1px solid #d8cbeb;border-radius:7px;background:#faf7ff}.ap-type-panel{position:absolute;top:calc(100% + 6px);right:0;width:min(305px,90vw);padding:14px;background:#fff;border:1px solid #ddd4e8;border-radius:10px;box-shadow:0 8px 24px #25163324;max-height:70vh;overflow:auto}.ap-type-panel label{display:block;font-size:13px;margin:7px 0;color:#443e51}.ap-type-panel input,.ap-type-panel select{display:block;width:100%;margin-top:4px;accent-color:#7431ab}.ap-type-panel select,.ap-type-panel input:not([type=range]){padding:7px;border:1px solid #ddd6e4;border-radius:6px;background:white}.ap-type-panel button{padding:4px 8px;border:1px solid #ded7e6;border-radius:6px;margin-top:5px}.ap-type-panel p{font-size:12px;line-height:1.5;color:#685c73}.ap-type-adjust{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media(max-width:960px){.ap-canvas-top{flex-wrap:wrap;gap:8px}}
+@media(max-width:700px){.ap-type-panel{position:fixed;right:12px;top:90px}}
+.ap-canvas-font-menu>div{width:min(440px,calc(100vw - 24px));padding:12px;overflow:visible}
+.ap-canvas-font-menu .ap-font-entry{margin:0;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.ap-canvas-font-menu .ap-font-entry>div:first-child{flex:1 1 190px;min-width:0}
+.ap-canvas-font-menu .ap-font-entry h3,.ap-canvas-font-menu .ap-font-entry p{white-space:normal;word-break:normal;overflow-wrap:anywhere}
+@media(max-width:700px){.ap-canvas-font-menu>div{width:min(440px,calc(100vw - 20px));overflow:visible}}

@@ -66,6 +66,27 @@ export interface AplusImage {
   status: string;
   error: string | null;
   result_url: string | null;
+  render_mode?: "canvas" | "mock" | "model" | null;
+  group_id?: string | null;
+  frame_index?: number | null;
+}
+
+export type AplusModuleType = "hero" | "detail" | "accessory" | "kit" | "scene" | "spec" | "use";
+export interface AplusModulePlanItem {
+  type: AplusModuleType;
+  title?: string;
+  styleTemplateId?: string | null;
+  groupId?: string;
+  frameIndex?: number;
+  brief?: string;
+  templateNote?: string;
+  composition?: string;
+  ratio?: string;
+  layoutGuide?: File;
+  fontOverlay?: File;
+  products?: { file?: File; groupId?: string; order?: number; role?: string; maskSource?:"sam2"|"manual" }[];
+  references?: { file: File; purposes?: string[]; note?: string;
+    region?: { x: number; y: number; width: number; height: number } | null }[];
 }
 
 export interface AplusJob {
@@ -144,6 +165,19 @@ export interface AssetGroup {
   images: AssetGroupImage[];
 }
 
+interface ModuleSources {
+  skuNumber?: string;
+  styleTemplateId?: string | null;
+}
+
+function moduleFormData(file: File | null, sources: ModuleSources): FormData {
+  const form = new FormData();
+  if (file) form.append("file", file);
+  if (sources.skuNumber) form.append("sku_number", sources.skuNumber);
+  if (sources.styleTemplateId) form.append("style_template_id", sources.styleTemplateId);
+  return form;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // 只对查询类请求（GET）重试，避免 POST 重复提交任务
   const method = (init?.method ?? "GET").toUpperCase();
@@ -192,13 +226,13 @@ export const api = {
   },
   getJob: (id: string) => request<Job>(`/api/jobs/${id}`),
   createSetJob: (
-    file: File,
+    file: File | null,
     productName: string,
     sellingPoints: string,
     templateId: string,
+    sources: ModuleSources = {},
   ) => {
-    const fd = new FormData();
-    fd.append("file", file);
+    const fd = moduleFormData(file, sources);
     fd.append("template_id", templateId);
     fd.append("product_name", productName);
     fd.append("selling_points", sellingPoints);
@@ -228,21 +262,60 @@ export const api = {
   },
   getClarify: (id: string) => request<Job>(`/api/clarify/${id}`),
   createAplus: (
-    file: File,
-    opts: {
+    file: File | null,
+    opts: ModuleSources & {
       platform: string;
       ratio: string;
-      count: number;
+      count?: number;
+      modulePlan?: AplusModulePlanItem[];
+      previewFiles?: (File | null)[];
+      referenceFiles?: (File | null)[];
       brand?: string;
       title?: string;
       sellingPoints?: string;
     },
   ) => {
-    const fd = new FormData();
-    fd.append("file", file);
+    const fd = moduleFormData(file, opts);
     fd.append("platform", opts.platform);
     fd.append("ratio", opts.ratio);
-    fd.append("count", String(opts.count));
+    if (opts.count !== undefined) fd.append("count", String(opts.count));
+    if (opts.modulePlan) {
+      let previewCount = 0;
+      // The same uploaded view may be used by several frames in one set.
+      const productIndices = new Map<File, number>();
+      const referenceIndices = new Map<File, number>();
+      const guideIndices = new Map<File, number>();
+      const overlayIndices = new Map<File, number>();
+      const attachment = (name: string, file: File, indices: Map<File, number>) => {
+        const existing = indices.get(file);
+        if (existing !== undefined) return existing;
+        const position = indices.size;
+        fd.append(name, file);
+        indices.set(file, position);
+        return position;
+      };
+      const plan = opts.modulePlan.map((item, index) => {
+        const preview = opts.previewFiles?.[index];
+        const { products, references, layoutGuide, fontOverlay, ...settings } = item;
+        const legacyReference = opts.referenceFiles?.[index];
+        if (preview) fd.append("preview_files", preview);
+        return {
+          ...settings,
+          layoutGuideIndex: layoutGuide ? attachment("layout_guide_files", layoutGuide, guideIndices) : undefined,
+          fontOverlayIndex: fontOverlay ? attachment("font_overlay_files", fontOverlay, overlayIndices) : undefined,
+          products: products?.map(({file, ...view}) => ({
+            ...view, fileIndex: file ? attachment("product_files", file, productIndices) : undefined,
+          })),
+          references: references?.map(({file, ...use}) => ({
+            ...use, fileIndex: attachment("reference_files", file, referenceIndices),
+          })),
+          previewIndex: preview ? previewCount++ : undefined,
+          referenceIndex: !references?.length && legacyReference
+            ? attachment("reference_files", legacyReference, referenceIndices) : undefined,
+        };
+      });
+      fd.append("module_plan", JSON.stringify(plan));
+    }
     if (opts.brand) fd.append("brand", opts.brand);
     if (opts.title) fd.append("title", opts.title);
     if (opts.sellingPoints) fd.append("selling_points", opts.sellingPoints);

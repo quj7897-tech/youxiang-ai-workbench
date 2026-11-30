@@ -28,7 +28,7 @@ def generate_image(
     prompt: str, original_path: str, output_path: str, size: str | None = None
 ) -> str:
     """单图：以 original_path 为参考图做图生图，返回 processor_mode。"""
-    return _generate([original_path], prompt, output_path, size)
+    return generate_with_references([original_path], prompt, output_path, size)
 
 
 def process_image(job_id: str, original_path: str, output_path: str) -> str:
@@ -45,10 +45,10 @@ def generate_remix(
     prompt: str, reference_path: str, product_path: str, output_path: str
 ) -> str:
     """爆款主图复刻：参考图（版式风格）+ 产品图 → 同风格新主图。"""
-    return _generate([reference_path, product_path], prompt, output_path)
+    return generate_with_references([reference_path, product_path], prompt, output_path)
 
 
-def _generate(
+def generate_with_references(
     image_paths: list[str], prompt: str, output_path: str, size: str | None = None
 ) -> str:
     if config.IMAGE_API_KEY:
@@ -71,7 +71,7 @@ def _generate_mock(original_path: str, output_path: str) -> str:
     return "mock"
 
 
-def _downscale_for_api(original_path: str) -> bytes:
+def _downscale_for_api(original_path: str, byte_limit: int = 900_000) -> bytes:
     """把原图缩到长边 ≤1536 并转 JPEG，控制 payload 大小。
 
     火山方舟图像接口对超大请求体会直接断开连接（实测 base64 超 ~2MB 会
@@ -88,7 +88,7 @@ def _downscale_for_api(original_path: str) -> bytes:
         for quality in (90, 80, 70):
             buf = _io.BytesIO()
             img.save(buf, format="JPEG", quality=quality)
-            if len(buf.getvalue()) <= 900_000:  # 二进制 ≤0.9MB → base64 ≈1.2MB
+            if len(buf.getvalue()) <= byte_limit:  # 二进制 ≤0.9MB → base64 ≈1.2MB
                 return buf.getvalue()
         # 仍超限：缩到 1024px 再存一次
         w, h = img.size
@@ -97,6 +97,11 @@ def _downscale_for_api(original_path: str) -> bytes:
             img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
         buf = _io.BytesIO()
         img.save(buf, format="JPEG", quality=80)
+        while len(buf.getvalue()) > byte_limit:
+            w, h = img.size
+            img = img.resize((max(1, w * 3 // 4), max(1, h * 3 // 4)), Image.LANCZOS)
+            buf = _io.BytesIO()
+            img.save(buf, format="JPEG", quality=80)
         return buf.getvalue()
 
 
@@ -168,8 +173,10 @@ def _generate_real_multi(
     key = config.IMAGE_API_KEY
     model = config.IMAGE_MODEL_NAME
 
+    # Match the byte budget of the existing two-image flow for larger inputs.
+    per_image_budget = min(900_000, 1_800_000 // len(image_paths))
     uris = [
-        f"data:image/jpeg;base64,{base64.b64encode(_downscale_for_api(p)).decode()}"
+        f"data:image/jpeg;base64,{base64.b64encode(_downscale_for_api(p, per_image_budget)).decode()}"
         for p in image_paths
     ]
     payload = {

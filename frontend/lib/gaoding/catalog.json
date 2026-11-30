@@ -22,7 +22,7 @@
   ],
   "modules": [
     {
-      "title": "AI 画布",
+      "title": "Agent 画布",
       "image": "/assets/c37aa10b3d0b.png"
     },
     {
@@ -1432,7 +1432,7 @@
   },
   "createModules": [
     {
-      "title": "AI 画布",
+      "title": "Agent 画布",
       "image": "/assets/c37aa10b3d0b.png"
     },
     {

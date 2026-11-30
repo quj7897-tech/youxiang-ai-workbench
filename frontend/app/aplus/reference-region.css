@@ -1,0 +1,13 @@
+.yx-ref-region{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yx-ref-region button{appearance:none;background:white;border:1px solid #ded9e6;color:#5f3978;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:13px;line-height:1.4}
+.yx-ref-region dialog{position:fixed;inset:0;margin:auto;background:white;color:#282338;border:1px solid #dcd5e4;border-radius:14px;padding:20px;width:min(580px,94vw);max-height:94dvh;overflow:auto}
+.yx-ref-region dialog::backdrop{background:#21192b88}
+.yx-ref-region header,.yx-ref-region footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yx-ref-region h3{font-size:18px;font-weight:650}.yx-ref-region dialog p{font-size:13px;color:#625c6f;margin-block:10px}
+.yx-ref-region-bed{border:1px solid #ded9e4;border-radius:8px;background:#edeaf1;display:flex;align-items:center;justify-content:center;min-height:60px}
+.yx-ref-region-stage{position:relative;display:inline-block;overflow:hidden;touch-action:none;line-height:0;cursor:crosshair;max-width:100%}
+.yx-ref-region-stage img{display:block;width:auto;max-width:100%;height:auto;max-height:47dvh;object-fit:contain;user-select:none;pointer-events:none;border:0;border-radius:0}
+.yx-ref-region-stage span{position:absolute;pointer-events:none;border:2px solid #fff;outline:1px solid #6b319a;box-shadow:0 0 0 999px #20152570}
+.yx-ref-region-params{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.yx-ref-region-params label{min-width:0;font-size:12px;color:#625a6c}.yx-ref-region-params input{display:block;width:100%;padding:5px;border:1px solid #dcd8e1;border-radius:5px;background:white;color:#27232b}
+.yx-ref-region button.yx-ref-region-save{color:white;background:#7331ac;border-color:#7331ac}

@@ -1,5 +1,6 @@
 import {icon} from './icons.js';
 import {createPanels} from './panels.js';
+import {createBestsellerWorkflow} from './bestseller-workflow.js';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clone=x=>structuredClone(x),uid=()=>crypto.randomUUID();
@@ -7,6 +8,7 @@ const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const originalId='f150f44e-bb4c-4077-b3aa-ff964fadd9b9';
 const state={project:null,assets:[],status:null,selected:new Set(),tool:'select',history:[],future:[],clipboard:[],attached:[],skill:null,style:null,agent:'Oii Agent',drawer:null,readonly:false,dirty:false,revision:0,saving:false,gesture:null,spaceDown:false,drawColor:'#ff37af',drawWidth:4,conversation:'main',lastClick:null};
 let saveTimer,toastTimer,savePromise=null,uploadTarget=null;
+let bestsellerWorkflow=null;
 async function api(path,options={}){
   const init={credentials:'same-origin',...options};
   if(init.body && !(init.body instanceof FormData)){init.body=JSON.stringify(init.body);init.headers={'Content-Type':'application/json',...init.headers};}
@@ -70,14 +72,14 @@ function renderEdges(){
 function renderViewport(){const s=state.project.settings;$('#world').style.transform=`translate(${s.panX}px,${s.panY}px) scale(${s.zoom})`;$('#zoom-label').textContent=`${Math.round(s.zoom*100)}%`;$('#canvas').style.backgroundImage=s.grid?'radial-gradient(var(--canvas-grid, #343434) 1px,transparent 1px)':'none';$('#canvas').style.backgroundSize=`${28*s.zoom}px ${28*s.zoom}px`;$('#canvas').style.backgroundPosition=`${s.panX}px ${s.panY}px`;$('#canvas').style.cursor=state.tool==='pen'?'crosshair':state.tool==='hand'||state.spaceDown?'grab':'default';renderMinimap();}
 function render(){
   if(!state.project)return;
-  document.title=`${state.project.name} · AI 画布`;$('#project-name').textContent=state.project.name;
+  document.title=`${state.project.name} · Agent 画布`;$('#project-name').textContent=state.project.name;
   $('#mobile-name').textContent=state.project.name;document.body.classList.toggle('chat-view',state.project.settings.chatExpanded&&!state.readonly);$('#mobile-chat').classList.toggle('active',state.project.settings.chatExpanded);$('#mobile-canvas').classList.toggle('active',!state.project.settings.chatExpanded);
   $('#nodes').innerHTML=state.project.nodes.map(nodeMarkup).join('');renderEdges();renderViewport();renderChat();renderNodeTools();
   $('#chat').hidden=!state.project.settings.chatExpanded||state.readonly;$('#chat-collapsed').hidden=state.project.settings.chatExpanded||state.readonly;
   $('#drawbar').hidden=state.tool!=='pen';if(state.tool==='pen')$('#drawbar').innerHTML=`${icon('paint')}<input type="color" id="ink-color" value="${state.drawColor}" aria-label="画笔颜色"><input type="range" id="ink-width" min="1" max="25" value="${state.drawWidth}" aria-label="画笔粗细"><button data-action="clear-drawing">清除绘画</button><button data-action="select">完成</button>`;
 }
 function renderChat(){
-  $('#agent-name').textContent=state.agent;
+  $('#agent-name').textContent=state.agent==='Oii Agent'?'Agent':state.agent;
   const messages=state.project.messages.filter(m=>(m.conversationId||'main')===state.conversation);
   $('#messages').innerHTML=messages.length?messages.map(m=>`<article class="message ${m.role==='user'?'user':'assistant'}"><header>${m.role==='user'?'你':escape(state.agent)}</header>${escape(m.plan?'已生成并校验分镜计划。请查看计划，确认后再加入画布；尚未执行镜头生成。':m.content)}${m.plan?`<button class="primary" data-action="plan-preview" data-value="${escape(m.id)}">查看分镜计划</button>`:''}${(m.attachments||[]).map(id=>{const a=asset(id);return a?.type==='image'?`<img src="${escape(a.url)}" alt="附件">`:'';}).join('')}</article>`).join(''):'<div class="greeting"><h2>嗨~导演！</h2><p>你有什么想法？让我们一起把它变为现实。</p></div>';
   $('#attached').innerHTML=state.attached.map(id=>{const a=asset(id);return `<button data-action="detach" data-value="${id}">${a?.type==='image'?`<img src="${escape(a.url)}" alt="${escape(a.name)}">`:escape(a?.name||'素材')}×</button>`;}).join('');
@@ -120,10 +122,11 @@ async function uploadFiles(files){
   uploadTarget=null;$('#file-upload').value='';
 }
 function chooseUpload(target=null){uploadTarget=target;$('#file-upload').accept=target?.type==='image'?'image/png,image/jpeg,image/webp':target?.type==='video'?'video/mp4,video/webm,video/quicktime':target?.type==='audio'?'audio/*':'image/png,image/jpeg,image/webp,video/mp4,video/webm,audio/*';$('#file-upload').click();}
-async function loadProject(id){if(state.dirty)await save();state.project=await api(`/api/projects/${id}`);state.history=[];state.future=[];state.selected.clear();state.dirty=false;state.assets=(await api('/api/assets')).items;history.replaceState(null,'',`/oioi/space/${id}`);closeDrawer();render();$('#save-status').textContent='已保存';}
+async function loadProject(id){if(state.dirty)await save();state.project=await api(`/api/projects/${id}`);state.history=[];state.future=[];state.selected.clear();state.dirty=false;state.assets=(await api('/api/assets')).items;history.replaceState(null,'',`/oioi/space/${id}`);closeDrawer();render();$('#save-status').textContent='已保存';bestsellerWorkflow?.refresh();}
 function drawer(title,content){state.drawer=title;$('#drawer').hidden=false;$('#drawer').innerHTML=`<header><strong>${escape(title)}</strong><span class="spacer"></span><button class="icon" data-action="close-drawer" aria-label="关闭侧栏">${icon('close')}</button></header><div class="drawer-body">${content}</div>`;}
 function closeDrawer(){state.drawer=null;$('#drawer').hidden=true;}
 const panels=createPanels({$,api,state,escape,icon,toast,uid,mutate,render,asset,adoptAssets,selectedNodes,addNode,save,loadProject,chooseUpload,drawer,closeDrawer,renderChat,snapshot,bounds});
+bestsellerWorkflow=createBestsellerWorkflow({state,api,mutate,save,render,adoptAssets,toast,panels,fit});
 async function action(name,el){
   const id=el?.dataset?.node||[...state.selected][0],n=state.project.nodes.find(x=>x.id===id),value=el?.dataset?.value;
   closeMenu();

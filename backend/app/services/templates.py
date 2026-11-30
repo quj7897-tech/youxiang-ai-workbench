@@ -1,8 +1,7 @@
 """海报/提示词模板（槽位填充式）。
 
 槽位：{product} 产品名、{selling_points} 卖点列表（顿号连接）、{sp1} 卖点1、{sp2} 卖点2。
-四平台：amazon 亚马逊（极简专业冷色）、taobao 淘宝/天猫（高饱和会吆喝）、
-aliexpress 速卖通（明快国际促销）、walmart 沃尔玛（稳重可信零售）。
+在选平台：亚马逊、淘宝/天猫、OZON。原有模板编号继续可用。
 新增平台/类目只需追加一套模板，不改架构。
 """
 
@@ -94,7 +93,24 @@ WALMART = _tpl(
     ],
 )
 
-TEMPLATES = {t["id"]: t for t in (AMAZON, TAOBAO, ALIEXPRESS, WALMART)}
+OZON = _tpl(
+    "ozon-sup-main-set",
+    "OZON 浆板主图套图",
+    "ozon",
+    "白底首图，搭配户外实景、卖点特写和尺寸规格图",
+    [
+        "{product}，OZON 商品首图，纯白背景，桨板完整居中，无文字无角标，柔光棚拍，板面纹理清晰",
+        "{product} 漂浮在碧蓝湖面上，{selling_points}，OZON 户外运动场景，自然光，产品细节清晰",
+        "{product} 放在沙滩上，{selling_points}，OZON 海边度假场景，暖色自然光，突出板面花纹",
+        "{product} 在河道上划行，{selling_points}，OZON 户外划行场景，自然光，保留完整板形",
+        "{product} 特写，突出{sp1}，OZON 商品卖点图，简洁背景，清晰呈现材质与做工",
+        "{product} 特写，突出{sp2}，OZON 商品卖点图，简洁背景，清晰呈现产品细节",
+        "{product}，OZON 商品规格图，白底平视，完整展示板身轮廓和尺寸比例",
+    ],
+)
+
+LISTED_TEMPLATES = (AMAZON, TAOBAO, OZON)
+TEMPLATES = {t["id"]: t for t in (*LISTED_TEMPLATES, ALIEXPRESS, WALMART)}
 
 
 def get_template(template_id: str) -> dict:
@@ -107,7 +123,7 @@ def get_template(template_id: str) -> dict:
 def list_templates() -> list[dict]:
     return [
         {"id": t["id"], "name": t["name"], "platform": t["platform"], "description": t["description"]}
-        for t in TEMPLATES.values()
+        for t in LISTED_TEMPLATES
     ]
 
 

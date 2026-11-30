@@ -8,8 +8,7 @@ const FINAL_STATUS = ["COMPLETED", "FAILED"];
 const PLATFORMS = [
   { id: "amazon", name: "亚马逊" },
   { id: "taobao", name: "淘宝/天猫" },
-  { id: "aliexpress", name: "速卖通" },
-  { id: "walmart", name: "沃尔玛" },
+  { id: "ozon", name: "OZON" },
 ];
 
 export default function VideoPage() {

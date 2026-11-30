@@ -1,0 +1,212 @@
+{
+  "categories": {
+    "banner": [
+      "首屏·商品全貌",
+      "部件与材质细节",
+      "配件功能",
+      "套装清单",
+      "适用场景",
+      "规格与选型",
+      "使用演示"
+    ],
+    "selling": [
+      "海洋蓝调",
+      "自然青绿",
+      "暖沙橙棕",
+      "活力撞色",
+      "深色机能",
+      "柔和浅紫"
+    ]
+  },
+  "templates": {
+    "sample-01": {
+      "category": "首屏·商品全貌",
+      "function": "品牌引入",
+      "content": "人物携板",
+      "use": "首屏横幅",
+      "visual": "蓝天描边"
+    },
+    "sample-02": {
+      "category": "首屏·商品全貌",
+      "function": "款式展示",
+      "content": "双色整板",
+      "use": "首屏陈列",
+      "visual": "深底对照"
+    },
+    "sample-03": {
+      "category": "配件功能",
+      "function": "连接说明",
+      "content": "电机支架",
+      "use": "配件介绍",
+      "visual": "橙黑特写"
+    },
+    "sample-04": {
+      "category": "规格与选型",
+      "function": "参数解读",
+      "content": "板身尺寸",
+      "use": "规格核对",
+      "visual": "蓝色信息栏"
+    },
+    "sample-05": {
+      "category": "自然青绿",
+      "function": "细节说明",
+      "content": "气阀与提手",
+      "use": "部件副图",
+      "visual": "绿边分格"
+    },
+    "sample-06": {
+      "category": "活力撞色",
+      "function": "功能说明",
+      "content": "脚垫与提手",
+      "use": "细节副图",
+      "visual": "荧黄玫红"
+    },
+    "sample-07": {
+      "category": "海洋蓝调",
+      "function": "卖点说明",
+      "content": "板型与尾鳍",
+      "use": "场景副图",
+      "visual": "青蓝斜切"
+    },
+    "sample-08": {
+      "category": "海洋蓝调",
+      "function": "配件讲解",
+      "content": "双向气泵",
+      "use": "配件副图",
+      "visual": "灰白蓝框"
+    },
+    "sample-09": {
+      "category": "部件与材质细节",
+      "function": "系列展示",
+      "content": "海龟图案板面",
+      "use": "品牌首屏",
+      "visual": "深青斜排"
+    },
+    "sample-10": {
+      "category": "部件与材质细节",
+      "function": "部件定位",
+      "content": "绑绳与气阀",
+      "use": "细节说明",
+      "visual": "红框拼图"
+    },
+    "sample-11": {
+      "category": "配件功能",
+      "function": "组合对照",
+      "content": "板底尾鳍",
+      "use": "尾鳍说明",
+      "visual": "水蓝放大窗"
+    },
+    "sample-12": {
+      "category": "适用场景",
+      "function": "场景说明",
+      "content": "板上瑜伽",
+      "use": "场景展示",
+      "visual": "青蓝水面"
+    },
+    "sample-13": {
+      "category": "首屏·商品全貌",
+      "function": "花色对比",
+      "content": "多款整板",
+      "use": "款式挑选",
+      "visual": "热带色并列"
+    },
+    "sample-14": {
+      "category": "部件与材质细节",
+      "function": "局部标注",
+      "content": "甲板脚垫",
+      "use": "材质说明",
+      "visual": "湖景局部放大"
+    },
+    "sample-15": {
+      "category": "套装清单",
+      "function": "清点配件",
+      "content": "整板与配件",
+      "use": "开箱展示",
+      "visual": "浅木纹平铺"
+    },
+    "sample-16": {
+      "category": "使用演示",
+      "function": "连接演示",
+      "content": "桨杆锁扣",
+      "use": "拼接说明",
+      "visual": "手部特写"
+    },
+    "sample-17": {
+      "category": "深色机能",
+      "function": "参数说明",
+      "content": "板型与规格",
+      "use": "规格副图",
+      "visual": "黄黑渐变"
+    },
+    "sample-18": {
+      "category": "自然青绿",
+      "function": "部件定位",
+      "content": "板面与板底",
+      "use": "结构副图",
+      "visual": "青绿木纹"
+    },
+    "sample-19": {
+      "category": "暖沙橙棕",
+      "function": "使用说明",
+      "content": "座椅与靠背",
+      "use": "配件副图",
+      "visual": "沙橙棕底"
+    },
+    "sample-20": {
+      "category": "海洋蓝调",
+      "function": "参数说明",
+      "content": "整板与尺寸",
+      "use": "选型副图",
+      "visual": "深蓝信息栏"
+    },
+    "sample-21": {
+      "category": "暖沙橙棕",
+      "function": "尺寸标注",
+      "content": "俯视与侧视",
+      "use": "规格副图",
+      "visual": "暖橙尺寸线"
+    },
+    "sample-22": {
+      "category": "海洋蓝调",
+      "function": "场景对照",
+      "content": "划行与瑜伽",
+      "use": "场景副图",
+      "visual": "蓝海三角拼图"
+    },
+    "sample-23": {
+      "category": "柔和浅紫",
+      "function": "材质说明",
+      "content": "板体与脚垫",
+      "use": "材质副图",
+      "visual": "浅紫分区"
+    },
+    "sample-24": {
+      "category": "活力撞色",
+      "function": "结构标注",
+      "content": "板体与接口",
+      "use": "细节副图",
+      "visual": "橙绿配色"
+    },
+    "sample-25": {
+      "category": "海洋蓝调",
+      "function": "尺寸说明",
+      "content": "板身长宽厚",
+      "use": "选型副图",
+      "visual": "深蓝斜切"
+    },
+    "sample-26": {
+      "category": "深色机能",
+      "function": "参数展示",
+      "content": "虎鲸图案板型",
+      "use": "规格副图",
+      "visual": "灰黑红字"
+    },
+    "sample-27": {
+      "category": "海洋蓝调",
+      "function": "规格说明",
+      "content": "板型与参数",
+      "use": "选型副图",
+      "visual": "蓝底黄字"
+    }
+  }
+}

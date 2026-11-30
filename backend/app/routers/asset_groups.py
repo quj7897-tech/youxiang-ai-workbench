@@ -21,7 +21,7 @@ def _images(db: Session, group_id: str):
     return (
         db.query(models.AssetGroupImage)
         .filter(models.AssetGroupImage.group_id == group_id)
-        .order_by(models.AssetGroupImage.order)
+        .order_by(models.AssetGroupImage.order, models.AssetGroupImage.id)
         .all()
     )
 
@@ -108,15 +108,23 @@ def create_group(
 
 
 @router.get("")
-def list_groups(search: str = "", db: Session = Depends(get_db)):
+def list_groups(search: str = "", db: Session = Depends(get_db), number: str | None = None):
     q = db.query(models.AssetGroup)
-    if search:
-        s = search.strip()
-        q = q.filter(
-            models.AssetGroup.number.ilike(f"%{s}%")
-            | models.AssetGroup.name.ilike(f"%{s}%")
-        )
-    groups = q.order_by(models.AssetGroup.created_at.desc()).all()
+    if number is not None:
+        number = number.strip()
+        if not number:
+            return {"items": []}
+        q = q.filter(models.AssetGroup.number == number)
+        q = q.order_by(models.AssetGroup.created_at, models.AssetGroup.id)
+    else:
+        if search:
+            s = search.strip()
+            q = q.filter(
+                models.AssetGroup.number.ilike(f"%{s}%")
+                | models.AssetGroup.name.ilike(f"%{s}%")
+            )
+        q = q.order_by(models.AssetGroup.created_at.desc())
+    groups = q.all()
     return {"items": [_group_dict(g, _images(db, g.id)) for g in groups]}
 
 

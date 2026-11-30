@@ -40,7 +40,7 @@ TOOL_ROUTES = {
     "图片变清晰": "/clarify",
     "UGC口播视频生成": "/video",
     "爆款视频": "/video",
-    "AI 画布": "/oioi",
+    "Agent 画布": "/oioi",
     "图片创作": "/oioi",
     "视频创作": "/video",
     "AI 电商": "/sets",

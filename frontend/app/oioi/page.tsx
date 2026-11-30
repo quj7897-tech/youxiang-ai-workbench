@@ -3,28 +3,33 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { canvasPort } from "./canvasPort";
 
 // Oioi 画布编辑器：已并入工作台后端（同一进程、同一数据库、单用户 default），
 // 由工作台后端在 /oioi 路径下同源提供。这里用 iframe 嵌入该路径，
 // 画布界面与功能保持原样，数据与工作台互通（生成历史 + 用户数据同源）。
 //
 // iframe 地址跟随主页面主机名（localhost 或 127.0.0.1），保证请求同主机名、Origin 校验通过。
-const OIOI_PORT = "8011";
 const OIOI_PATH = "/oioi/";
 
 export default function OioiPage() {
-  const [host, setHost] = useState<string | null>(null);
+  const [workspace, setWorkspace] = useState<{host: string; port: string; project: string | null} | null>(null);
   const searchParams = useSearchParams();
+  const project = searchParams.get("project");
 
   useEffect(() => {
-    setHost(window.location.hostname || "localhost");
-  }, []);
+    let active = true;
+    void canvasPort(window.location.port, project).then((result) => {
+      if (active) setWorkspace({host: window.location.hostname || "localhost", port: result, project});
+    });
+    return () => { active = false; };
+  }, [project]);
 
   // 从搜索框带过来的提示词与模式，透传给画布
   const prompt = searchParams.get("prompt");
   const mode = searchParams.get("mode");
-  const oioiUrl = host
-    ? `http://${host}:${OIOI_PORT}${OIOI_PATH}${
+  const oioiUrl = workspace && workspace.project === project
+    ? `http://${workspace.host}:${workspace.port}${project ? `${OIOI_PATH}space/${encodeURIComponent(project)}` : OIOI_PATH}${
         prompt || mode
           ? `?prompt=${encodeURIComponent(prompt || "")}&mode=${encodeURIComponent(mode || "")}`
           : ""
@@ -42,7 +47,7 @@ export default function OioiPage() {
         </Link>
         <span className="text-gray-300">|</span>
         <span className="text-sm font-semibold text-gray-900">
-          AI 画布
+          Agent 画布
         </span>
         <div className="flex-1" />
         {oioiUrl && (
@@ -59,7 +64,7 @@ export default function OioiPage() {
       {oioiUrl ? (
         <iframe
           src={oioiUrl}
-          title="AI 画布"
+          title="Agent 画布"
           className="w-full flex-1 border-0"
           allow="clipboard-read; clipboard-write; fullscreen"
         />

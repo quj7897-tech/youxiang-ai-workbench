@@ -1,0 +1,245 @@
+[
+  {
+    "id": "sample-01",
+    "title": "自由出发 · 户外生活",
+    "group": "banner",
+    "image": "/bestsellers/01_banner.jpg",
+    "file": "01_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-02",
+    "title": "双色机能 · 产品陈列",
+    "group": "banner",
+    "image": "/bestsellers/02_banner.jpg",
+    "file": "02_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-03",
+    "title": "电动支架 · 结构卖点",
+    "group": "banner",
+    "image": "/bestsellers/03_banner.jpg",
+    "file": "03_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-04",
+    "title": "蓝色桨板 · 规格参数",
+    "group": "banner",
+    "image": "/bestsellers/04_banner.jpg",
+    "file": "04_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-05",
+    "title": "绿色桨板 · 细节拼图",
+    "group": "selling",
+    "image": "/bestsellers/05_selling.jpg",
+    "file": "05_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-06",
+    "title": "儿童桨板 · 功能拼图",
+    "group": "selling",
+    "image": "/bestsellers/06_selling.jpg",
+    "file": "06_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-07",
+    "title": "海面场景 · 稳定卖点",
+    "group": "selling",
+    "image": "/bestsellers/07_selling.jpg",
+    "file": "07_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-08",
+    "title": "双向气泵 · 配件功能",
+    "group": "selling",
+    "image": "/bestsellers/08_selling.jpg",
+    "file": "08_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-09",
+    "title": "海龟系列 · 品牌与保障",
+    "group": "banner",
+    "image": "/bestsellers/09_banner.jpg",
+    "file": "09_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-10",
+    "title": "户外探险 · 产品细节",
+    "group": "banner",
+    "image": "/bestsellers/10_banner.jpg",
+    "file": "10_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-11",
+    "title": "多鳍组合 · 稳定结构",
+    "group": "banner",
+    "image": "/bestsellers/11_banner.jpg",
+    "file": "11_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-12",
+    "title": "水上瑜伽 · 平衡场景",
+    "group": "banner",
+    "image": "/bestsellers/12_banner.jpg",
+    "file": "12_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-13",
+    "title": "热带系列 · 多款陈列",
+    "group": "banner",
+    "image": "/bestsellers/13_banner.jpg",
+    "file": "13_banner.jpg",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-14",
+    "title": "湖畔生活 · 防滑甲板",
+    "group": "banner",
+    "image": "/bestsellers/14_banner.png",
+    "file": "14_banner.png",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-15",
+    "title": "全套配件 · 木纹排版",
+    "group": "banner",
+    "image": "/bestsellers/15_banner.png",
+    "file": "15_banner.png",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-16",
+    "title": "四节双桨 · 使用细节",
+    "group": "banner",
+    "image": "/bestsellers/16_banner.png",
+    "file": "16_banner.png",
+    "description": "沿用横向构图、视觉层级与场景氛围，替换为你的商品。",
+    "defaultRatio": "banner"
+  },
+  {
+    "id": "sample-17",
+    "title": "黄黑机能 · 参数展示",
+    "group": "selling",
+    "image": "/bestsellers/17_selling.jpg",
+    "file": "17_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-18",
+    "title": "木纹绿 · 功能细节",
+    "group": "selling",
+    "image": "/bestsellers/18_selling.jpg",
+    "file": "18_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-19",
+    "title": "皮划艇座椅 · 舒适支撑",
+    "group": "selling",
+    "image": "/bestsellers/19_selling.jpg",
+    "file": "19_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-20",
+    "title": "海浪印花 · 尺寸展示",
+    "group": "selling",
+    "image": "/bestsellers/20_selling.jpg",
+    "file": "20_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-21",
+    "title": "超宽板型 · 规格展示",
+    "group": "selling",
+    "image": "/bestsellers/21_selling.jpg",
+    "file": "21_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-22",
+    "title": "水上生活 · 多场景拼图",
+    "group": "selling",
+    "image": "/bestsellers/22_selling.jpg",
+    "file": "22_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-23",
+    "title": "浅紫耐用 · 材质卖点",
+    "group": "selling",
+    "image": "/bestsellers/23_selling.jpg",
+    "file": "23_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-24",
+    "title": "热带配色 · 细节标注",
+    "group": "selling",
+    "image": "/bestsellers/24_selling.jpg",
+    "file": "24_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-25",
+    "title": "海龟系列 · 尺寸参数",
+    "group": "selling",
+    "image": "/bestsellers/25_selling.jpg",
+    "file": "25_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-26",
+    "title": "虎鲸系列 · 黑红机能",
+    "group": "selling",
+    "image": "/bestsellers/26_selling.jpg",
+    "file": "26_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  },
+  {
+    "id": "sample-27",
+    "title": "远航系列 · 超宽板型",
+    "group": "selling",
+    "image": "/bestsellers/27_selling.jpg",
+    "file": "27_selling.jpg",
+    "description": "参考功能分区与信息层级，展示你的商品卖点。",
+    "defaultRatio": "square"
+  }
+]

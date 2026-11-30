@@ -1,0 +1,50 @@
+.yx-frame-template-add {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+.yx-frame-template-reference {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid #e6dfec;
+  border-radius: 8px;
+}
+
+.yx-frame-template-reference img {
+  width: 86px;
+  height: 44px;
+  border-radius: 5px;
+  object-fit: contain;
+  background: #f6f4f8;
+}
+
+.yx-frame-template-caption {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.yx-frame-template-caption small,
+.yx-frame-template-caption strong {
+  display: block;
+}
+
+.yx-frame-template-caption small {
+  font-size: 12px;
+  color: #6b547a;
+}
+
+.yx-frame-template-caption strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.yx-frame-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
