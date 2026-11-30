@@ -57,6 +57,10 @@
 
 ![A+ 单张编辑页面](docs/screenshots/15-aplus-editor.jpg)
 
+预览构图可调整人物划桨场景、商品细节放大、文案与位置。
+
+![A+ 预览构图页面](docs/screenshots/16-aplus-composition-preview.png)
+
 ### 爆款视频
 
 选择平台风格、场景和产品图，进入图生视频流程。
@@ -69,13 +73,11 @@
 
 ![Agent 自由画布页面](docs/screenshots/09-agent-canvas.jpg)
 
-### 生成历史与结果预览
+### 生成历史
 
 统一回看工作台的已有任务，并打开图片结果。
 
 ![生成历史页面](docs/screenshots/10-history.jpg)
-
-![已有结果预览](docs/screenshots/14-result-preview.jpg)
 
 ### 商品素材库
 
